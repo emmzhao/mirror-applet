@@ -70,6 +70,7 @@
   @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px 1px rgba(255,236,207,.4); } }
   #panel .jump { margin: -.2rem 0 1.4rem; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
   #panel .jump a { margin-right: .9rem; cursor: pointer; }
+  #panel .jump a.learned { color: #f0d6a8; border-bottom-color: #8a7350; text-shadow: 0 0 12px rgba(240,200,140,.7), 0 0 4px rgba(240,200,140,.45); }
   #sidebar { position: fixed; right: 1.6vw; top: 14vh; bottom: 12vh; width: 14px; z-index: 4; display: flex;
     flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .6s; }
   #sidebar.open { opacity: 1; pointer-events: auto; }
@@ -967,7 +968,7 @@ function openPart(part) {
   let si = 0;
   const labels = s.blocks.filter(b => b[0] === '#').map(b => b[1]);
   panel.innerHTML = `<h2>${s.title}</h2>` +
-    (labels.length ? `<p class="jump">${labels.map((l, i) => `<a data-sect="${i}">${l}</a>`).join('')}</p>` : '') +
+    (labels.length ? `<p class="jump">${labels.map((l, i) => `<a data-sect="${i}"${l === 'What we learned' ? ' class="learned"' : ''}>${l}</a>`).join('')}</p>` : '') +
     s.blocks.map(([h, t, tags = [], photos = []]) => h === '#'
       ? `${si ? '</section>' : ''}<section class="grp${t === 'What we learned' ? ' learned' : ''}"><div class="sect" id="sect${si++}">${t}</div>`
       : `<h3>${h}</h3><p>${t}</p>` +
