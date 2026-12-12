@@ -4,7 +4,8 @@
 2. python3 content/sync.py
    -> updates content/blurbs.json, the SRC/SECTIONS/CREDITS block in index.html,
       and the doc version (Mirror process and findings.md).
-Photos and sources stay as they are in blurbs.json.
+Photos stay as they are in blurbs.json. Sources lines are matched by title to blurbs.json sources (add new ones there with their URL).
+The lines "What we did" / "The originals" / "What we learned" become section labels.
 """
 import json, re, pathlib
 
@@ -35,7 +36,19 @@ for p in paras:
     if m:
         cur = key_by_title[m.group(1).strip().lower()]
         continue
-    if re.match(r"(Photos|Sources):", p):
+    if p.startswith("Sources:"):
+        by_title = {v[0].lower(): k for k, v in data["sources"].items()}
+        keys = []
+        for lab in p[len("Sources:"):].split("·"):
+            lab = re.sub(r"\)\)$", ")", lab.strip()).lower()
+            assert lab in by_title, f"unknown source label: {lab} (add it to blurbs.json sources)"
+            keys.append(by_title[lab])
+        data["sections"][cur]["sources"] = keys
+        continue
+    if p.startswith("Photos:"):
+        continue
+    if p in ("What we did", "The originals", "What we learned"):
+        new_blocks[cur].append(["#", p, []])
         continue
     if p.startswith("Made with."):
         credits = p[len("Made with."):].strip()
@@ -67,6 +80,9 @@ for i, k in enumerate(data["order"], 1):
     s = data["sections"][k]
     out += [f"## {i}. {s['title']}", ""]
     for h, body, tags in s["blocks"]:
+        if h == "#":
+            out += [f"### {body}", ""]
+            continue
         out += [f"**{h}.** {body}" + (f" *(Tactics: {'; '.join(tags)})*" if tags else ""), ""]
     out += ["Photos: " + ", ".join(c for _, c in s["photos"]), "",
             "Sources: " + " · ".join(data["sources"][x][0] for x in s["sources"]), ""]

@@ -39,7 +39,9 @@
   #intro .course { font-size: .7rem; letter-spacing: .38em; text-transform: uppercase; color: #a49a8b; }
   #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .7s; }
   #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: 1.4s; }
-  #intro.show .enter { animation-delay: 3.2s; margin-top: 2.2rem; }
+  #intro .about { max-width: 31rem; padding: 0 1.5rem; margin-top: 1.2rem; font-size: .92rem; line-height: 1.7;
+    letter-spacing: .02em; color: #bdb3a4; animation-delay: 2.1s; }
+  #intro.show .enter { animation-delay: 4.2s; margin-top: 2.2rem; }
   .glowdot { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ffeccf;
     box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 18px 5px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
   #gate { position: fixed; inset: 0; z-index: 6; background: #000; cursor: pointer;
@@ -58,6 +60,11 @@
   #hint .dot { width: 6px; height: 6px; border-radius: 50%; background: #ffeccf; flex: none;
     box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 16px 4px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px 1px rgba(255,236,207,.4); } }
+  #panel .jump { margin: -.2rem 0 1.4rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+  #panel .jump a { margin-right: 1.1rem; cursor: pointer; }
+  #panel .sect { margin: 2.6rem 0 .1rem; font-size: 1.05rem; font-style: italic; letter-spacing: .03em; color: #cdb48c;
+    border-top: 1px solid #4a443c; padding-top: 1rem; }
+  #panel h2 + .jump + .sect { margin-top: 1rem; }
   #panel .tags { margin: -.4rem 0 0; font-size: .74rem; line-height: 1.5; color: #8a8174; }
   #panel .tags span { display: inline-block; margin: 0 .5rem .3rem 0; padding: .12rem .5rem;
     border: 1px solid #3d3832; border-radius: 3px; }
@@ -80,6 +87,7 @@
   <div class="course">ARCHLGY 151 &middot; Ten Things: An Archaeology of Design</div>
   <div class="title">An Ancient Bronze Mirror, Recast</div>
   <div class="names">Emma Zhao &amp; Vivek Patel</div>
+  <div class="about">The Met holds a 12th-century bronze mirror from Iran (42.136). To understand how it was designed and used, we cast our own at Stanford&rsquo;s Product Realization Lab and worked through it with the course&rsquo;s design tactics. Turn the mirror and click its parts to see what we did, what the originals tell us, and what we learned.</div>
   <div class="enter" aria-label="Enter"><span class="glowdot"></span></div>
 </div>
 <div id="gate">
@@ -133,12 +141,41 @@ const SRC = {
  "aranmula": [
   "Aranmula kannadi",
   "https://en.wikipedia.org/wiki/Aranmula_kannadi"
+ ],
+ "beyazit": [
+  "Beyazit, “Two Mirrors with Sphinxes” (catalogue entry, Court and Cosmos)",
+  "https://www.metmuseum.org/art/collection/search/446680"
+ ],
+ "hamburg": [
+  "MKG Hamburg sphinx mirror 1929.10 (Museum With No Frontiers)",
+  "https://islamicart.museumwnf.org/database_item.php?id=object;EPM;de;Mus21;20;en"
+ ],
+ "rumi": [
+  "Rumi, Masnavi I:3453 ff.",
+  "https://www.masnavi.net/3/50/eng/1/3453"
+ ],
+ "bucket": [
+  "Bobrinski bucket, Herat 1163",
+  "https://artofthemiddleages.com/s/main/item/160"
+ ],
+ "metprov": [
+  "The Met, mirror 42.136 (provenance)",
+  "https://www.metmuseum.org/art/collection/search/450492"
+ ],
+ "brynmawr": [
+  "Excavation history of Iran (Bryn Mawr)",
+  "https://digitalprojects.brynmawr.edu/iranica/excavessay.htm"
  ]
 };
 const SECTIONS = {
  "pattern": {
   "title": "The design",
   "blocks": [
+   [
+    "#",
+    "What we did",
+    []
+   ],
    [
     "Designing for sand",
     "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
@@ -150,6 +187,11 @@ const SECTIONS = {
     []
    ],
    [
+    "#",
+    "The originals",
+    []
+   ],
+   [
     "One model, many mirrors",
     "Sand casting reached Iran around the 11th century, and a two-part sand mold lets one model make many copies. Museums hold many mirrors with nearly identical backs, which fits production for a large market, not just an individual. So the careful, costly step was the model, made once. Like Wedgwood’s molded figurines, one good model meant consistent copies for buyers. Design tactic #1 asks: if this thing weren't here, what would one have to do? Without our printer and CAD, we would have to carve that model by hand. We have always been cyborgs. Ancient craftsmen’s hands and tools did what our machines now do for us.",
     [
@@ -158,7 +200,12 @@ const SECTIONS = {
     ]
    ],
    [
-    "Opening the black box",
+    "#",
+    "What we learned",
+    []
+   ],
+   [
+    "What the pattern hides",
     "Our finished mirror is a black box: you see the output, not the inputs. The pattern is the most hidden input of all. You never see it in the finished mirror, yet it determines everything you do see. Making it ourselves connected the back to CAD, draft angles, shellac, graphite and sand. That is the method of this whole project: remake the object to see the work it hides.",
     [
      "Open the black box: what is connected?",
@@ -210,8 +257,8 @@ const SECTIONS = {
   "title": "The inscription",
   "blocks": [
    [
-    "What the originals said",
-    "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, no one specifically, which fits mirrors made for sale rather than to order. The wishes don’t mention gender or rank either, so anyone who could afford one could be blessed. Many owners in Persian speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference).",
+    "#",
+    "What we did",
     []
    ],
    [
@@ -222,15 +269,38 @@ const SECTIONS = {
     ]
    ],
    [
-    "Why Latin, and why these letters",
+    "Why Latin",
     "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
     [
      "Innovation is not always about the future: be alert to the shock of the old."
     ]
    ],
    [
-    "A band that gathers the world",
-    "The example from the class of the perfume jar shows how one object combines distant places through its making, trade, and use: its powers of association. Professor Shanks calls objects like this “gatherings.” The mirror's back does the same. The original joins a knob form from China, Arabic blessings for Persian speaking owners and tin imported from southeast Asia. Ours adds Latin, eucalyptus from Australia, owl-wolf hybrids from our own sketches, and a 3D printer from Stanford.",
+    "#",
+    "The originals",
+    []
+   ],
+   [
+    "What the originals said",
+    "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, no one specifically, which fits mirrors made for sale rather than to order. The wishes don’t mention gender or rank either, so anyone who could afford one could be blessed. We don’t actually know who used these mirrors. Paintings of women holding mirrors are from about 450 years later, so we can’t assume it was women. Many owners in Persian speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference).",
+    []
+   ],
+   [
+    "Using it",
+    "You held the mirror by its knob, or hung it from a cord through the knob, with the face toward you. That means the decorated back faced everyone else in the room. So you saw your own face, and everyone around you saw the blessings, the animals, and how much bronze you could afford. Deniz Beyazit, a scholar of these mirrors, says most scholars think they also worked as talismans, because of the blessings and the protective sphinxes. One sphinx mirror in Hamburg even has writing around the rim about an angel entering the mirror to answer questions. Our guess is that the back was actually the cheap side: one pattern made the back for every copy, but every mirror had to be polished on its own, again and again.",
+    [
+     "Consider the processes and performances, scenarios and personae involving an artifact.",
+     "Beware the concept of function; it only applies locally."
+    ]
+   ],
+   [
+    "#",
+    "What we learned",
+    []
+   ],
+   [
+    "Where it all came from",
+    "The example from the class of the perfume jar shows how one object combines distant places through its making, trade, and use: its powers of association. Professor Shanks calls objects like this “gatherings.” The mirror's back does the same. The original joins a knob form from China, Arabic blessings for Persian speaking owners and tin imported from southeast Asia (Allan, Encyclopaedia Iranica). Ours adds Latin, eucalyptus from Australia, owl-wolf hybrids from our own sketches, and a 3D printer from Stanford.",
     [
      "In the work of the industrial designer, what is being connected? It is often stories. Also: take the point of view of the artifact; trace its itinerary, as well as its biography.",
      "Open the black box: what is connected?"
@@ -249,12 +319,19 @@ const SECTIONS = {
   ],
   "sources": [
    "met",
-   "iranica"
+   "iranica",
+   "beyazit",
+   "hamburg"
   ]
  },
  "knob": {
   "title": "The knob",
   "blocks": [
+   [
+    "#",
+    "What we did",
+    []
+   ],
    [
     "The thickest part",
     "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
@@ -266,19 +343,29 @@ const SECTIONS = {
     []
    ],
    [
-    "Worse, not better",
+    "What went wrong",
     "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
     []
    ],
    [
-    "What they must have known",
-    "The central knob came from Chinese mirrors, so every maker inherited our problem. Professor Shanks calls this kind of borrowing a crossover: an old solution reused for a new problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right color, and our second cast shows how easily that can be messed up. They did all this with no thermometer. Wedgwood invented a pyrometer so potters could measure kiln heat with a tool instead of judging it by eye. The mirror makers never had anything like that, so they had to judge heat by eye and by feel.",
+    "#",
+    "The originals",
+    []
+   ],
+   [
+    "How the original makers handled it",
+    "The central knob came from Chinese mirrors, so every maker inherited our problem. The knob had a job too: it has a hole through it for a cord, so you could hold the mirror or hang it up. Professor Shanks calls this kind of borrowing a crossover: an old solution reused for a new problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right color, and our second cast shows how easily that can be messed up. They did all this with no thermometer. Wedgwood invented a pyrometer so potters could measure kiln heat with a tool instead of judging it by eye. The mirror makers never had anything like that, so they had to judge heat by eye and by feel.",
     [
      "Be sceptical of claims for new invention."
     ]
    ],
    [
-    "Wedgwood, in reverse",
+    "#",
+    "What we learned",
+    []
+   ],
+   [
+    "Compared with Wedgwood",
     "Wedgwood copied ancient vases to prove modern potters could match the ancients. We copied a 12th century mirror with a modern lab, instruments and trained staff, and couldn't match it in two tries. The failures were our most useful part. We used empathy as a method: put yourself through what past people went through. Watching our mirror sink twice taught us what the original makers had to solve, and roughly how hard it was.",
     [
      "Innovation is not always about the future: be alert to the shock of the old.",
@@ -320,6 +407,11 @@ const SECTIONS = {
   "title": "The reflection",
   "blocks": [
    [
+    "#",
+    "What we did",
+    []
+   ],
+   [
     "The dent",
     "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
     []
@@ -330,15 +422,33 @@ const SECTIONS = {
     []
    ],
    [
-    "What they must have done",
-    "Without power tools, polishing must have been someone's main job. They also chose metals for each job. A mirror found at Siraf has a high tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. No medieval polishing recipe survives, so the dedicated polishers are our inference. We don’t know any of their names.",
+    "#",
+    "The originals",
+    []
+   ],
+   [
+    "Who polished the originals",
+    "Without power tools, polishing must have been someone's main job. They also chose metals for each job. A mirror found at Siraf has a high tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. The poet Rumi wrote about polishing a wall until it shone like a mirror, clear as the sky, and about rust on the heart. Those images only work if everyone knew mirrors went dull and had to be polished again. No medieval polishing recipe survives, so the dedicated polishers are our inference. We don’t know any of their names.",
     [
      "What remains? Follow the thing past its use: who maintains it?"
     ]
    ],
    [
-    "The machine behind the reflection",
-    "In class, Prof. Shanks argued that a machine built the pyramids, and the machine was invisible: people organized into divided tasks. A mirror workshop can also be a small megamachine, with model-making, molding, pouring, chasing and polishing as separate jobs. The reflection is its visible output. It is also a system in the way Edison's light bulb was. The bulb only worked with wiring, power, and a research lab behind it. A reflection needs imported tin, casting knowledge, hours of polishing, and a lifetime of repolishing. No single maker or tool makes it reflect.",
+    "Where it ended up",
+    "The Met’s mirror first shows up with a dealer in New York in 1931, and the Met bought it in 1942. Nobody recorded where it was dug up. That fits the time: Iran had no antiquities law until 1930, and digging to sell finds stayed legal until 1960, mostly paid for by dealers. Its face has dulled and no longer reflects, so today you only see the back. The side made for the owner stopped working, and the side made for everyone else is what’s left.",
+    [
+     "Take the point of view of the artifact; trace its itinerary, as well as its biography.",
+     "What remains?"
+    ]
+   ],
+   [
+    "#",
+    "What we learned",
+    []
+   ],
+   [
+    "A workshop, not one maker",
+    "In class, Prof. Shanks argued that a machine built the pyramids, and the machine was invisible: people organized into divided tasks. A mirror workshop can also be a small megamachine, with model-making, molding, pouring, chasing and polishing as separate jobs. This isn’t just our guess: a bronze bucket made in Herat in 1163 is signed by two different people, one who cast it and one who inlaid it. The reflection is its visible output. It is also a system in the way Edison's light bulb was. The bulb only worked with wiring, power, and a research lab behind it. A reflection needs imported tin, casting knowledge, hours of polishing, and a lifetime of repolishing. No single maker or tool makes it reflect.",
     [
      "Be sceptical of claims for new invention.",
      "Follow the energy and the elements. What fuels, ores and materials does it draw on, from whose ground, through whose hands?"
@@ -346,7 +456,7 @@ const SECTIONS = {
    ],
    [
     "What we found",
-    "Wedgwood's copies proved modern skill could match the ancients. Ours showed the opposite: the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job, and dedicated polishing labor. Making the mirror opened the black box, and inside was a workshop, not a single craftsman. When you look into this face, you are looking at that work. This matters because we know that a finished object hides most of the work and the people behind it, and remaking the mirror is how we found them.",
+    "Remaking it showed us that the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job, and dedicated polishing labor. Making the mirror opened the black box, and inside was a workshop, not a single craftsman. When you look into this face, you are looking at that work. This matters because we know that a finished object hides most of the work and the people behind it, and remaking the mirror is how we found them.",
     [
      "Beware attributing the design of an artifact to a designer at all."
     ]
@@ -376,7 +486,11 @@ const SECTIONS = {
   ],
   "sources": [
    "aranmula",
-   "iranica"
+   "iranica",
+   "rumi",
+   "bucket",
+   "metprov",
+   "brynmawr"
   ]
  }
 };
@@ -758,11 +872,16 @@ function placeFocus(part) {
 function openPart(part) {
   focus = part; hover = null; openedAt = performance.now(); wheelAcc = 0;
   const s = SECTIONS[part];
+  let si = 0;
+  const labels = s.blocks.filter(b => b[0] === '#').map(b => b[1]);
   panel.innerHTML = `<h2>${s.title}</h2>` +
-    s.blocks.map(([h, t, tags = []]) => `<h3>${h}</h3><p>${t}</p>` +
+    (labels.length ? `<p class="jump">${labels.map((l, i) => `<a data-sect="${i}">${l}</a>`).join('')}</p>` : '') +
+    s.blocks.map(([h, t, tags = []]) => h === '#' ? `<div class="sect" id="sect${si++}">${t}</div>` : `<h3>${h}</h3><p>${t}</p>` +
       (tags.length ? `<p class="tags">${tags.map(x => `<span>Tactic: ${x}</span>`).join('')}</p>` : '')).join('') +
     s.photos.map(([f, c]) => `<figure><img src="img/${f}.jpg" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('') +
     `<h3>Sources</h3><p class="src">` + s.sources.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>') + `</p>`;
+  panel.querySelectorAll('.jump a').forEach(a => a.onclick = () =>
+    panel.scrollTo({ top: document.getElementById('sect' + a.dataset.sect).offsetTop - 30, behavior: 'smooth' }));
   panel.scrollTop = 0;
   panel.classList.add('open'); closeBtn.classList.add('open');
   placeFocus(part);
