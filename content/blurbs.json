@@ -1,62 +1,292 @@
 {
   "sources": {
-    "chvorinov": ["Chvorinov's rule", "https://en.wikipedia.org/wiki/Chvorinov%27s_rule"],
-    "riser": ["Riser (casting)", "https://en.wikipedia.org/wiki/Riser_(casting)"],
-    "nffs": ["NFFS: Why shrinkage shows up where it does", "https://www.nffs.org/news/why-shrinkage-shows-up-where-it-does"],
-    "defect": ["Casting defect", "https://en.wikipedia.org/wiki/Casting_defect"],
-    "met": ["The Met, mirror 42.136", "https://www.metmuseum.org/art/collection/search/450492"],
-    "sphinx": ["The Met, sphinx mirror (Beyazit)", "https://www.metmuseum.org/art/collection/search/446680"],
-    "laniece": ["La Niece, Sand casting in the Islamic world (2016)", "https://edition-topoi.org/article/1019-sand-casting-in-the-islamic-world"],
-    "iranica": ["Allan, Bronze ii. In Islamic Iran (Encyclopaedia Iranica)", "https://www.iranicaonline.org/articles/bronze-ii/"],
-    "aranmula": ["Aranmula kannadi", "https://en.wikipedia.org/wiki/Aranmula_kannadi"]
+    "chvorinov": [
+      "Chvorinov's rule",
+      "https://en.wikipedia.org/wiki/Chvorinov%27s_rule"
+    ],
+    "riser": [
+      "Riser (casting)",
+      "https://en.wikipedia.org/wiki/Riser_(casting)"
+    ],
+    "nffs": [
+      "NFFS: Why shrinkage shows up where it does",
+      "https://www.nffs.org/news/why-shrinkage-shows-up-where-it-does"
+    ],
+    "defect": [
+      "Casting defect",
+      "https://en.wikipedia.org/wiki/Casting_defect"
+    ],
+    "met": [
+      "The Met, mirror 42.136",
+      "https://www.metmuseum.org/art/collection/search/450492"
+    ],
+    "sphinx": [
+      "The Met, sphinx mirror (Beyazit)",
+      "https://www.metmuseum.org/art/collection/search/446680"
+    ],
+    "laniece": [
+      "La Niece, Sand casting in the Islamic world (2016)",
+      "https://edition-topoi.org/article/1019-sand-casting-in-the-islamic-world"
+    ],
+    "iranica": [
+      "Allan, Bronze ii. In Islamic Iran (Encyclopaedia Iranica)",
+      "https://www.iranicaonline.org/articles/bronze-ii/"
+    ],
+    "aranmula": [
+      "Aranmula kannadi",
+      "https://en.wikipedia.org/wiki/Aranmula_kannadi"
+    ]
   },
-  "order": ["pattern", "inscription", "knob", "face"],
+  "order": [
+    "pattern",
+    "inscription",
+    "knob",
+    "face"
+  ],
   "sections": {
     "pattern": {
       "title": "The design",
       "blocks": [
-        ["Designing for sand", "We traced our design and built it in CAD, scaled 2% up because bronze shrinks as it cools. Every edge got draft, a slight slope, so the pattern lifts out of packed sand without dragging grains out of the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand."],
-        ["Shellac, graphite, sand", "We 3D printed the pattern. A detailed print grips sand, so we sealed it with shellac, then brushed graphite over the design as a second release, to keep the fine detail from filling with debris. We rammed sand around it and pulled. The first pull kept almost every detail, with only a little fallout, crumbs of sand breaking off the mould. The detail survived because the pattern was smooth and sloped, not because sand is forgiving."],
-        ["One model, many mirrors", "Sand casting reached Iran around the 11th century, and a two-part sand mould lets one model make many near-identical copies. Museums hold many mirrors with near-identical backs, which fits production for a wide market. So the careful, costly step was the model, made once. Like Wedgwood's moulded figurines, one good model meant consistent copies for buyers. Shanks asks of any tool: if this thing weren't here, what would one have to do? Without our printer and CAD, someone carved that model by hand, cutting every slope by eye. We have always been cyborgs. Their hands and tools did what our machines did for us."],
-        ["Opening the black box", "A finished mirror is a black box: you see the output, not the inputs. Shanks's way in is to look at what the thing is connected to, and to focus on process, as he does with the pyramid. The pattern is the most hidden input of all. You never see it in the finished mirror, yet it decides everything you do see. Making it ourselves connected the back to CAD, draft angles, shellac, graphite and sand. That is the method of this whole project: remake the object to see the work it hides."]
+        [
+          "Designing for sand",
+          "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
+          []
+        ],
+        [
+          "Shellac, graphite, sand",
+          "We 3D printed the pattern we designed. 3D prints grip sand, so we sealed it with shellac, then brushed graphite over the design as a second release. This keeps the fine detail from filling with debris. (Shellac is made from a resin that lac insects produce, so even our release coat came from another living thing.) We then rammed sand around it and pulled. The first pull kept almost every detail, with only a few crumbs of sand breaking off the mold.",
+          []
+        ],
+        [
+          "One model, many mirrors",
+          "Sand casting reached Iran around the 11th century, and a two-part sand mold lets one model make many copies. Museums hold many mirrors with nearly identical backs, which fits production for a large market, not just an individual. So the careful, costly step was the model, made once. Like Wedgwood’s molded figurines, one good model meant consistent copies for buyers. Design tactic #1 asks: if this thing weren't here, what would one have to do? Without our printer and CAD, we would have to carve that model by hand. We have always been cyborgs. Ancient craftsmen’s hands and tools did what our machines now do for us.",
+          [
+            "If it wasn't here, what would I have to do?",
+            "Open the black box: what is connected?"
+          ]
+        ],
+        [
+          "Opening the black box",
+          "Our finished mirror is a black box: you see the output, not the inputs. The pattern is the most hidden input of all. You never see it in the finished mirror, yet it determines everything you do see. Making it ourselves connected the back to CAD, draft angles, shellac, graphite and sand. That is the method of this whole project: remake the object to see the work it hides.",
+          [
+            "Open the black box: what is connected?",
+            "Making-with. What other organisms, materials and people had to be recruited or remade?"
+          ]
+        ]
       ],
-      "photos": [["render4", "The finished back"], ["print", "The 3D-printed pattern"], ["shellac", "Shellac"], ["graphite", "Graphite"], ["ram", "Ramming up"], ["pullv1", "First pull"], ["pullv1top", "Detail held in the sand"], ["topv1", "First cast"]],
-      "sources": ["laniece", "sphinx", "met"]
+      "photos": [
+        [
+          "render4",
+          "The finished back"
+        ],
+        [
+          "print",
+          "The 3D-printed pattern"
+        ],
+        [
+          "shellac",
+          "Shellac"
+        ],
+        [
+          "graphite",
+          "Graphite"
+        ],
+        [
+          "ram",
+          "Ramming up"
+        ],
+        [
+          "pullv1",
+          "First pull"
+        ],
+        [
+          "pullv1top",
+          "Detail held in the sand"
+        ],
+        [
+          "topv1",
+          "First cast"
+        ]
+      ],
+      "sources": [
+        "laniece",
+        "sphinx",
+        "met"
+      ]
     },
     "inscription": {
       "title": "The inscription",
       "blocks": [
-        ["What the originals said", "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, not a named patron, which fits mirrors made for sale rather than to order. Many owners in Persian-speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference)."],
-        ["What ours says", "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals' wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed."],
-        ["Why Latin, and why these letters", "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. Sand shaped the letters as much as meaning did. They became bold, raised forms sloped on every side, because thin strokes crumble out of the mould. The originals' script was shaped by the same limits."],
-        ["A band that gathers the world", "Shanks follows a perfume jar to show how one object gathers distant places through its making, trade and use: its powers of association. The mirror's back does the same. The original joins a knob form from China, Arabic blessings for Persian-speaking owners and tin imported from southeast Asia. Ours adds Latin, eucalyptus from Australia, owl-wolf hybrids from our own sketches and a 3D printer in a California lab. Read this way, the inscription is less a message than a map of connections."]
+        [
+          "What the originals said",
+          "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, no one specifically, which fits mirrors made for sale rather than to order. The wishes don’t mention gender or rank either, so anyone who could afford one could be blessed. Many owners in Persian speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference).",
+          []
+        ],
+        [
+          "What ours says",
+          "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals’ wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed. So the mirror did more than reflect. The back was there to bless whoever owned it.",
+          [
+            "Beware the concept of function; it only applies locally."
+          ]
+        ],
+        [
+          "Why Latin, and why these letters",
+          "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
+          [
+            "Innovation is not always about the future: be alert to the shock of the old."
+          ]
+        ],
+        [
+          "A band that gathers the world",
+          "The example from the class of the perfume jar shows how one object combines distant places through its making, trade, and use: its powers of association. Professor Shanks calls objects like this “gatherings.” The mirror's back does the same. The original joins a knob form from China, Arabic blessings for Persian speaking owners and tin imported from southeast Asia. Ours adds Latin, eucalyptus from Australia, owl-wolf hybrids from our own sketches, and a 3D printer from Stanford.",
+          [
+            "In the work of the industrial designer, what is being connected? It is often stories. Also: take the point of view of the artifact; trace its itinerary, as well as its biography.",
+            "Open the black box: what is connected?"
+          ]
+        ]
       ],
-      "photos": [["rename3", "The inscription band"], ["pullv1top", "Lettering held in the sand"]],
-      "sources": ["met", "iranica"]
+      "photos": [
+        [
+          "rename3",
+          "The inscription band"
+        ],
+        [
+          "pullv1top",
+          "Lettering held in the sand"
+        ]
+      ],
+      "sources": [
+        "met",
+        "iranica"
+      ]
     },
     "knob": {
       "title": "The knob",
       "blocks": [
-        ["The thickest part", "Our knob is 13 mm tall on a plate only a few millimetres thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes. As the thin plate froze around it, the knob kept shrinking and pulled metal from the one place still soft, the face right behind it. The thin surface caved in. Foundries call this a shrinkage depression. For us it was a shallow dent in the centre of the mirror, and our own CAD notes had warned that the knob would cool last."],
-        ["The second pour", "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too: a reservoir meant to freeze last, so the shrinking draws from it instead of the mirror."],
-        ["Worse, not better", "It sank more. The face collapsed under the riser, and the metal came out an oxidised colour we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is an inference. Off colours on bronze can come from metal poured too hot, turbulence, poor venting or a reaction with the mould. We can't say which happened. We went back to the first cast. The two casts had taken about 20 hours."],
-        ["What they must have known", "The central knob came from Chinese mirrors, so every maker inherited our problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right colour, and our second cast shows how easily that slips. They did all this with no thermometer. Wedgwood's pyrometer moved the potter's judgement of heat out of the eye and into an instrument. The mirror founders never made that move. Their knowledge lived in their eyes and hands."],
-        ["Wedgwood, in reverse", "Wedgwood copied ancient vases to prove modern potters could match the ancients. We copied a 12th-century mirror with a modern lab, instruments and trained staff, and couldn't match it in two tries. The failures were the most useful part. Shanks uses empathy as a method: put yourself through what past people went through. Watching our mirror sink twice taught us what the founders had to solve, and roughly how hard it was."]
+        [
+          "The thickest part",
+          "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
+          []
+        ],
+        [
+          "The second pour",
+          "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too. A riser is a reservoir meant to freeze last, so the shrinking happens there instead of on the mirror.",
+          []
+        ],
+        [
+          "Worse, not better",
+          "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
+          []
+        ],
+        [
+          "What they must have known",
+          "The central knob came from Chinese mirrors, so every maker inherited our problem. Professor Shanks calls this kind of borrowing a crossover: an old solution reused for a new problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right color, and our second cast shows how easily that can be messed up. They did all this with no thermometer. Wedgwood invented a pyrometer so potters could measure kiln heat with a tool instead of judging it by eye. The mirror makers never had anything like that, so they had to judge heat by eye and by feel.",
+          [
+            "Be sceptical of claims for new invention."
+          ]
+        ],
+        [
+          "Wedgwood, in reverse",
+          "Wedgwood copied ancient vases to prove modern potters could match the ancients. We copied a 12th century mirror with a modern lab, instruments and trained staff, and couldn't match it in two tries. The failures were our most useful part. We used empathy as a method: put yourself through what past people went through. Watching our mirror sink twice taught us what the original makers had to solve, and roughly how hard it was.",
+          [
+            "Innovation is not always about the future: be alert to the shock of the old.",
+            "Seek understanding through empathy."
+          ]
+        ]
       ],
-      "photos": [["spruev2", "Second pour: the extra sprue and riser"], ["spruesink", "Where the second cast collapsed"], ["topview2", "Second cast"], ["cuttingsprue", "Cutting off the sprue"], ["saw", "Sawing off the gating"]],
-      "sources": ["chvorinov", "riser", "nffs", "defect", "met"]
+      "photos": [
+        [
+          "spruev2",
+          "Second pour: the extra sprue and riser"
+        ],
+        [
+          "spruesink",
+          "Where the second cast collapsed"
+        ],
+        [
+          "topview2",
+          "Second cast"
+        ],
+        [
+          "cuttingsprue",
+          "Cutting off the sprue"
+        ],
+        [
+          "saw",
+          "Sawing off the gating"
+        ]
+      ],
+      "sources": [
+        "chvorinov",
+        "riser",
+        "nffs",
+        "defect",
+        "met"
+      ]
     },
     "face": {
       "title": "The reflection",
       "blocks": [
-        ["The dent", "The first cast pulled well but cooled with a sink in the face, right behind the knob. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it marks exactly where a 12th-century maker had to be better than us."],
-        ["Polishing", "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken centre. It was unpleasant work even with a machine doing most of it. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing."],
-        ["What they must have done", "Without power tools, polishing must have been someone's job, a stage of its own. They also chose metals for each job. A mirror found at Siraf has a high-tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. No medieval polishing recipe survives, so the dedicated polishers are our inference."],
-        ["The machine behind the reflection", "Shanks argues that a machine built the pyramids, and the machine was invisible: people organised into divided tasks. A mirror workshop is a small megamachine, with model-making, moulding, pouring, chasing and polishing as separate jobs. The reflection is its visible output. It is also a system in the way Edison's light bulb was. The bulb only worked with wiring, power and a research lab behind it. A reflection needs imported tin, casting know-how, hours of polishing and a lifetime of repolishing. No single maker or tool makes it reflect."],
-        ["What we found", "Wedgwood's copies proved modern skill could match the ancients. Ours showed the opposite: the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job and dedicated polishing labour. Making the mirror opened the black box, and inside was a workshop, not a lone craftsman. When you look into this face, you are looking at that work."]
+        [
+          "The dent",
+          "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
+          []
+        ],
+        [
+          "Polishing",
+          "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken center. It was unpleasant work even with a machine doing most of it. The metal was heavy and awkward to hold for long, it heated up every couple of minutes because of the friction, requiring us to dunk it constantly into a cold bucket of water, and the metal particles flew into our faces and we were required to wear masks to protect from the invisible particles we couldn’t even see. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing.",
+          []
+        ],
+        [
+          "What they must have done",
+          "Without power tools, polishing must have been someone's main job. They also chose metals for each job. A mirror found at Siraf has a high tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. No medieval polishing recipe survives, so the dedicated polishers are our inference. We don’t know any of their names.",
+          [
+            "What remains? Follow the thing past its use: who maintains it?"
+          ]
+        ],
+        [
+          "The machine behind the reflection",
+          "In class, Prof. Shanks argued that a machine built the pyramids, and the machine was invisible: people organized into divided tasks. A mirror workshop can also be a small megamachine, with model-making, molding, pouring, chasing and polishing as separate jobs. The reflection is its visible output. It is also a system in the way Edison's light bulb was. The bulb only worked with wiring, power, and a research lab behind it. A reflection needs imported tin, casting knowledge, hours of polishing, and a lifetime of repolishing. No single maker or tool makes it reflect.",
+          [
+            "Be sceptical of claims for new invention.",
+            "Follow the energy and the elements. What fuels, ores and materials does it draw on, from whose ground, through whose hands?"
+          ]
+        ],
+        [
+          "What we found",
+          "Wedgwood's copies proved modern skill could match the ancients. Ours showed the opposite: the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job, and dedicated polishing labor. Making the mirror opened the black box, and inside was a workshop, not a single craftsman. When you look into this face, you are looking at that work. This matters because we know that a finished object hides most of the work and the people behind it, and remaking the mirror is how we found them.",
+          [
+            "Beware attributing the design of an artifact to a designer at all."
+          ]
+        ]
       ],
-      "photos": [["sinkv1", "Sink on the face, first cast"], ["polish10min", "Belt sanding, 10 minutes"], ["midpolish", "Mid-polish"], ["polish-1hr", "After an hour"], ["render5", "The finished face"]],
-      "sources": ["aranmula", "iranica"]
+      "photos": [
+        [
+          "sinkv1",
+          "Sink on the face, first cast"
+        ],
+        [
+          "polish10min",
+          "Belt sanding, 10 minutes"
+        ],
+        [
+          "midpolish",
+          "Mid-polish"
+        ],
+        [
+          "polish-1hr",
+          "After an hour"
+        ],
+        [
+          "render5",
+          "The finished face"
+        ]
+      ],
+      "sources": [
+        "aranmula",
+        "iranica"
+      ]
     }
-  }
+  },
+  "credits": "Emma Zhao and Vivek Patel, work split evenly. Cast at Stanford’s Product Realization Lab with help from PRL CA’s: in particular Bear and Becky. Tools: CAD, 3D printer, shellac, graphite, sand, furnace, saw, belt sander, sandpaper. Form of project: we wanted to make an interactive website so you can turn the mirror around yourself, the way its owners would have, and the camera puts your own face in it, so you’re the owner that the inscription is blessing."
 }
