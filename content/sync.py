@@ -56,8 +56,25 @@ for p in paras:
         continue
     new_blocks[cur].append(split_para(p))
 
+ORDER = ["The originals", "What we did", "What we learned"]
+used = set()
 for k, blocks in new_blocks.items():
     assert blocks, f"no text found for {k}"
+    # regroup sections in ORDER (blocks before any label stay first)
+    groups, head = {}, []
+    curg = None
+    for bl in blocks:
+        if bl[0] == "#":
+            curg = bl[1]; groups[curg] = [bl]
+        elif curg: groups[curg].append(bl)
+        else: head.append(bl)
+    blocks = head + [bl for lab in ORDER if lab in groups for bl in groups[lab]]
+    for bl in blocks:   # attach photos by paragraph heading
+        if bl[0] != "#":
+            ph = data.get("block_photos", {}).get(bl[0], [])
+            for f, _ in ph:
+                assert f not in used, f"photo used twice: {f}"; used.add(f)
+            bl.append(ph)
     data["sections"][k]["blocks"] = blocks
 if credits:
     data["credits"] = credits
@@ -79,13 +96,12 @@ out = ["# Mirror applet blurbs", ""]
 for i, k in enumerate(data["order"], 1):
     s = data["sections"][k]
     out += [f"## {i}. {s['title']}", ""]
-    for h, body, tags in s["blocks"]:
+    for h, body, tags, *_ in s["blocks"]:
         if h == "#":
             out += [f"### {body}", ""]
             continue
         out += [f"**{h}.** {body}" + (f" *(Tactics: {'; '.join(tags)})*" if tags else ""), ""]
-    out += ["Photos: " + ", ".join(c for _, c in s["photos"]), "",
-            "Sources: " + " · ".join(data["sources"][x][0] for x in s["sources"]), ""]
+    out += ["Sources: " + " · ".join(data["sources"][x][0] for x in s["sources"]), ""]
 if data.get("credits"):
     out += ["## Made with", "", data["credits"], ""]
 MD.write_text("\n".join(out))

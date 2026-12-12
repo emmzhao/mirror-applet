@@ -73,21 +73,6 @@
       "blocks": [
         [
           "#",
-          "What we did",
-          []
-        ],
-        [
-          "Designing for sand",
-          "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
-          []
-        ],
-        [
-          "Shellac, graphite, sand",
-          "We 3D printed the pattern we designed. 3D prints grip sand, so we sealed it with shellac, then brushed graphite over the design as a second release. This keeps the fine detail from filling with debris. (Shellac is made from a resin that lac insects produce, so even our release coat came from another living thing.) We then rammed sand around it and pulled. The first pull kept almost every detail, with only a few crumbs of sand breaking off the mold.",
-          []
-        ],
-        [
-          "#",
           "The originals",
           []
         ],
@@ -97,6 +82,54 @@
           [
             "If it wasn't here, what would I have to do?",
             "Open the black box: what is connected?"
+          ],
+          []
+        ],
+        [
+          "#",
+          "What we did",
+          []
+        ],
+        [
+          "Designing for sand",
+          "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
+          [],
+          [
+            [
+              "print",
+              "Our 3D-printed pattern, fresh off the printer. Every edge is angled slightly so it can lift out of the sand cleanly."
+            ]
+          ]
+        ],
+        [
+          "Shellac, graphite, sand",
+          "We 3D printed the pattern we designed. 3D prints grip sand, so we sealed it with shellac, then brushed graphite over the design as a second release. This keeps the fine detail from filling with debris. (Shellac is made from a resin that lac insects produce, so even our release coat came from another living thing.) We then rammed sand around it and pulled. The first pull kept almost every detail, with only a few crumbs of sand breaking off the mold.",
+          [],
+          [
+            [
+              "IMG_0313",
+              "Brushing shellac onto the print. It seals the plastic so sand won't stick to it."
+            ],
+            [
+              "graphite",
+              "Brushing graphite over the shellacked pattern in the flask, as a second release coat."
+            ],
+            [
+              "ram",
+              "Ramming sand around the pattern, packed tight so it holds every detail."
+            ],
+            [
+              "pull",
+              "Lifting the pattern out of the packed sand."
+            ],
+            [
+              "pullv1",
+              "The first mold right after the pull, with the pattern beside it."
+            ],
+            [
+              "pullv1top",
+              "Close-up of the sand mold. The animals and lettering held their shape."
+            ]
           ]
         ],
         [
@@ -110,6 +143,12 @@
           [
             "Open the black box: what is connected?",
             "Making-with. What other organisms, materials and people had to be recruited or remade?"
+          ],
+          [
+            [
+              "render1",
+              "The finished back. Everything you see here was set by a pattern you never see."
+            ]
           ]
         ]
       ],
@@ -158,31 +197,13 @@
       "blocks": [
         [
           "#",
-          "What we did",
-          []
-        ],
-        [
-          "What ours says",
-          "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals’ wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed. So the mirror did more than reflect. The back was there to bless whoever owned it.",
-          [
-            "Beware the concept of function; it only applies locally."
-          ]
-        ],
-        [
-          "Why Latin",
-          "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
-          [
-            "Innovation is not always about the future: be alert to the shock of the old."
-          ]
-        ],
-        [
-          "#",
           "The originals",
           []
         ],
         [
           "What the originals said",
           "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, no one specifically, which fits mirrors made for sale rather than to order. The wishes don’t mention gender or rank either, so anyone who could afford one could be blessed. We don’t actually know who used these mirrors. Paintings of women holding mirrors are from about 450 years later, so we can’t assume it was women. Many owners in Persian speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference).",
+          [],
           []
         ],
         [
@@ -191,6 +212,38 @@
           [
             "Consider the processes and performances, scenarios and personae involving an artifact.",
             "Beware the concept of function; it only applies locally."
+          ],
+          []
+        ],
+        [
+          "#",
+          "What we did",
+          []
+        ],
+        [
+          "What ours says",
+          "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals’ wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed. So the mirror did more than reflect. The back was there to bless whoever owned it.",
+          [
+            "Beware the concept of function; it only applies locally."
+          ],
+          [
+            [
+              "rename3",
+              "The inscription band on our cast: POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES."
+            ]
+          ]
+        ],
+        [
+          "Why Latin",
+          "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
+          [
+            "Innovation is not always about the future: be alert to the shock of the old."
+          ],
+          [
+            [
+              "IMG_0669",
+              "The cast back after cleaning. The letters had to be thick and raised to survive the sand."
+            ]
           ]
         ],
         [
@@ -204,7 +257,8 @@
           [
             "In the work of the industrial designer, what is being connected? It is often stories. Also: take the point of view of the artifact; trace its itinerary, as well as its biography.",
             "Open the black box: what is connected?"
-          ]
+          ],
+          []
         ]
       ],
       "photos": [
@@ -229,26 +283,6 @@
       "blocks": [
         [
           "#",
-          "What we did",
-          []
-        ],
-        [
-          "The thickest part",
-          "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
-          []
-        ],
-        [
-          "The second pour",
-          "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too. A riser is a reservoir meant to freeze last, so the shrinking happens there instead of on the mirror.",
-          []
-        ],
-        [
-          "What went wrong",
-          "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
-          []
-        ],
-        [
-          "#",
           "The originals",
           []
         ],
@@ -257,6 +291,57 @@
           "The central knob came from Chinese mirrors, so every maker inherited our problem. The knob had a job too: it has a hole through it for a cord, so you could hold the mirror or hang it up. Professor Shanks calls this kind of borrowing a crossover: an old solution reused for a new problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right color, and our second cast shows how easily that can be messed up. They did all this with no thermometer. Wedgwood invented a pyrometer so potters could measure kiln heat with a tool instead of judging it by eye. The mirror makers never had anything like that, so they had to judge heat by eye and by feel.",
           [
             "Be sceptical of claims for new invention."
+          ],
+          []
+        ],
+        [
+          "#",
+          "What we did",
+          []
+        ],
+        [
+          "The thickest part",
+          "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
+          [],
+          [
+            [
+              "topv1",
+              "Our first cast, still attached to its gating. The knob in the middle is the thickest part, so it cooled last."
+            ]
+          ]
+        ],
+        [
+          "The second pour",
+          "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too. A riser is a reservoir meant to freeze last, so the shrinking happens there instead of on the mirror.",
+          [],
+          [
+            [
+              "cuttingsprue",
+              "Cutting an extra sprue into the sand, aimed at the center of the face where the first cast sank."
+            ],
+            [
+              "pullv21",
+              "The second mold, with the new gating cut in."
+            ],
+            [
+              "spruev2",
+              "The second cast, with the extra sprue and riser still attached to the face."
+            ]
+          ]
+        ],
+        [
+          "What went wrong",
+          "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
+          [],
+          [
+            [
+              "spruesink",
+              "Close-up of where the riser met the face. The metal sank around it instead of filling in."
+            ],
+            [
+              "topview2",
+              "The back of the second cast, with the off color we didn't like."
+            ]
           ]
         ],
         [
@@ -270,7 +355,8 @@
           [
             "Innovation is not always about the future: be alert to the shock of the old.",
             "Seek understanding through empathy."
-          ]
+          ],
+          []
         ]
       ],
       "photos": [
@@ -308,21 +394,6 @@
       "blocks": [
         [
           "#",
-          "What we did",
-          []
-        ],
-        [
-          "The dent",
-          "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
-          []
-        ],
-        [
-          "Polishing",
-          "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken center. It was unpleasant work even with a machine doing most of it. The metal was heavy and awkward to hold for long, it heated up every couple of minutes because of the friction, requiring us to dunk it constantly into a cold bucket of water, and the metal particles flew into our faces and we were required to wear masks to protect from the invisible particles we couldn’t even see. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing.",
-          []
-        ],
-        [
-          "#",
           "The originals",
           []
         ],
@@ -331,7 +402,8 @@
           "Without power tools, polishing must have been someone's main job. They also chose metals for each job. A mirror found at Siraf has a high tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. The poet Rumi wrote about polishing a wall until it shone like a mirror, clear as the sky, and about rust on the heart. Those images only work if everyone knew mirrors went dull and had to be polished again. No medieval polishing recipe survives, so the dedicated polishers are our inference. We don’t know any of their names.",
           [
             "What remains? Follow the thing past its use: who maintains it?"
-          ]
+          ],
+          []
         ],
         [
           "Where it ended up",
@@ -339,6 +411,50 @@
           [
             "Take the point of view of the artifact; trace its itinerary, as well as its biography.",
             "What remains?"
+          ],
+          []
+        ],
+        [
+          "#",
+          "What we did",
+          []
+        ],
+        [
+          "The dent",
+          "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
+          [],
+          [
+            [
+              "sinkv1",
+              "The face of our first cast, with the dent in the center from the knob cooling last."
+            ]
+          ]
+        ],
+        [
+          "Polishing",
+          "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken center. It was unpleasant work even with a machine doing most of it. The metal was heavy and awkward to hold for long, it heated up every couple of minutes because of the friction, requiring us to dunk it constantly into a cold bucket of water, and the metal particles flew into our faces and we were required to wear masks to protect from the invisible particles we couldn’t even see. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing.",
+          [],
+          [
+            [
+              "IMG_0646",
+              "Cutting the gating off at the bandsaw."
+            ],
+            [
+              "saw",
+              "Sawing off what was left of the sprue."
+            ],
+            [
+              "polish10min",
+              "The face after ten minutes on the belt sander. Still dull."
+            ],
+            [
+              "midpolish",
+              "Holding the mirror against the belt sander. It heated up fast, so we kept dunking it in water."
+            ],
+            [
+              "polish-1hr",
+              "After an hour of sanding it starts to reflect, but the sunken center still hasn't been reached."
+            ]
           ]
         ],
         [
@@ -352,13 +468,20 @@
           [
             "Be sceptical of claims for new invention.",
             "Follow the energy and the elements. What fuels, ores and materials does it draw on, from whose ground, through whose hands?"
-          ]
+          ],
+          []
         ],
         [
           "What we found",
           "Remaking it showed us that the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job, and dedicated polishing labor. Making the mirror opened the black box, and inside was a workshop, not a single craftsman. When you look into this face, you are looking at that work. This matters because we know that a finished object hides most of the work and the people behind it, and remaking the mirror is how we found them.",
           [
             "Beware attributing the design of an artifact to a designer at all."
+          ],
+          [
+            [
+              "render5",
+              "The finished face, dent and all."
+            ]
           ]
         ]
       ],
@@ -394,5 +517,121 @@
       ]
     }
   },
-  "credits": "Emma Zhao and Vivek Patel, work split evenly. Cast at Stanford’s Product Realization Lab with help from PRL CA’s: in particular Bear and Becky. Tools: CAD, 3D printer, shellac, graphite, sand, furnace, saw, belt sander, sandpaper. Form of project: we wanted to make an interactive website so you can turn the mirror around yourself, the way its owners would have, and the camera puts your own face in it, so you’re the owner that the inscription is blessing."
+  "credits": "Emma Zhao and Vivek Patel, work split evenly. Cast at Stanford’s Product Realization Lab with help from PRL CA’s: in particular Bear and Becky. Tools: CAD, 3D printer, shellac, graphite, sand, furnace, saw, belt sander, sandpaper. Form of project: we wanted to make an interactive website so you can turn the mirror around yourself, the way its owners would have, and the camera puts your own face in it, so you’re the owner that the inscription is blessing.",
+  "block_photos": {
+    "Designing for sand": [
+      [
+        "print",
+        "Our 3D-printed pattern, fresh off the printer. Every edge is angled slightly so it can lift out of the sand cleanly."
+      ]
+    ],
+    "Shellac, graphite, sand": [
+      [
+        "IMG_0313",
+        "Brushing shellac onto the print. It seals the plastic so sand won't stick to it."
+      ],
+      [
+        "graphite",
+        "Brushing graphite over the shellacked pattern in the flask, as a second release coat."
+      ],
+      [
+        "ram",
+        "Ramming sand around the pattern, packed tight so it holds every detail."
+      ],
+      [
+        "pull",
+        "Lifting the pattern out of the packed sand."
+      ],
+      [
+        "pullv1",
+        "The first mold right after the pull, with the pattern beside it."
+      ],
+      [
+        "pullv1top",
+        "Close-up of the sand mold. The animals and lettering held their shape."
+      ]
+    ],
+    "What the pattern hides": [
+      [
+        "render1",
+        "The finished back. Everything you see here was set by a pattern you never see."
+      ]
+    ],
+    "What ours says": [
+      [
+        "rename3",
+        "The inscription band on our cast: POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES."
+      ]
+    ],
+    "Why Latin": [
+      [
+        "IMG_0669",
+        "The cast back after cleaning. The letters had to be thick and raised to survive the sand."
+      ]
+    ],
+    "The thickest part": [
+      [
+        "topv1",
+        "Our first cast, still attached to its gating. The knob in the middle is the thickest part, so it cooled last."
+      ]
+    ],
+    "The second pour": [
+      [
+        "cuttingsprue",
+        "Cutting an extra sprue into the sand, aimed at the center of the face where the first cast sank."
+      ],
+      [
+        "pullv21",
+        "The second mold, with the new gating cut in."
+      ],
+      [
+        "spruev2",
+        "The second cast, with the extra sprue and riser still attached to the face."
+      ]
+    ],
+    "What went wrong": [
+      [
+        "spruesink",
+        "Close-up of where the riser met the face. The metal sank around it instead of filling in."
+      ],
+      [
+        "topview2",
+        "The back of the second cast, with the off color we didn't like."
+      ]
+    ],
+    "The dent": [
+      [
+        "sinkv1",
+        "The face of our first cast, with the dent in the center from the knob cooling last."
+      ]
+    ],
+    "Polishing": [
+      [
+        "IMG_0646",
+        "Cutting the gating off at the bandsaw."
+      ],
+      [
+        "saw",
+        "Sawing off what was left of the sprue."
+      ],
+      [
+        "polish10min",
+        "The face after ten minutes on the belt sander. Still dull."
+      ],
+      [
+        "midpolish",
+        "Holding the mirror against the belt sander. It heated up fast, so we kept dunking it in water."
+      ],
+      [
+        "polish-1hr",
+        "After an hour of sanding it starts to reflect, but the sunken center still hasn't been reached."
+      ]
+    ],
+    "What we found": [
+      [
+        "render5",
+        "The finished face, dent and all."
+      ]
+    ]
+  }
 }

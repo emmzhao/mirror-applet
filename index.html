@@ -13,7 +13,7 @@
   #panel { position: fixed; top: 0; right: 0; width: 50vw; height: 100vh; overflow-y: auto;
     box-sizing: border-box; padding: 12vh 6vw 10vh 2vw; opacity: 0; transform: translateX(40px);
     pointer-events: none; transition: opacity .6s ease, transform .6s ease;
-    padding-left: 6vw;
+    padding-left: 10vw; padding-right: 7vw;
     background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.76) 11%, rgba(0,0,0,.86) 50%);
     text-shadow: 0 0 18px #000, 0 0 6px #000, 0 0 2px #000; }
   #panel.open { opacity: 1; transform: none; pointer-events: auto; }
@@ -34,14 +34,22 @@
     font-family: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif; font-weight: 300; color: #d8cfc1;
     text-align: center; transition: opacity 5s ease; }
   #intro.gone { opacity: 0; }
-  #intro > * { opacity: 0; }
-  #intro.show > * { animation: introIn 3s ease forwards; }
+  #intro .stage { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 1.1rem; transition: opacity 1.4s ease; }
+  #intro .s2 { opacity: 0; pointer-events: none; }
+  #intro.step2 .s1 { opacity: 0; pointer-events: none; }
+  #intro.step2 .s2 { opacity: 1; }
+  #intro .stage > * { opacity: 0; }
+  #intro.show .s1 > * { animation: introIn 3s ease forwards; }
+  #intro.step2 .s2 > * { animation: introIn 2.4s ease forwards; animation-delay: 1s; }
+  #intro.step2 .s2 > .enter { animation-delay: 2.6s; }
   #intro .course { font-size: .7rem; letter-spacing: .38em; text-transform: uppercase; color: #a49a8b; }
   #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .7s; }
   #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: 1.4s; }
-  #intro .about { max-width: 31rem; padding: 0 1.5rem; margin-top: 1.2rem; font-size: .92rem; line-height: 1.7;
-    letter-spacing: .02em; color: #bdb3a4; animation-delay: 2.1s; }
-  #intro.show .enter { animation-delay: 4.2s; margin-top: 2.2rem; }
+  #intro .about { max-width: 31rem; padding: 0 1.5rem; font-size: 1rem; line-height: 1.8;
+    letter-spacing: .02em; color: #c4bbad; }
+  #intro.show .s1 > .enter { animation-delay: 3.2s; }
+  #intro .enter { margin-top: 2.2rem; }
   .glowdot { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ffeccf;
     box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 18px 5px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
   #gate { position: fixed; inset: 0; z-index: 6; background: #000; cursor: pointer;
@@ -60,14 +68,25 @@
   #hint .dot { width: 6px; height: 6px; border-radius: 50%; background: #ffeccf; flex: none;
     box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 16px 4px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px 1px rgba(255,236,207,.4); } }
-  #panel .jump { margin: -.2rem 0 1.4rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
-  #panel .jump a { margin-right: 1.1rem; cursor: pointer; }
+  #panel .jump { margin: -.2rem 0 1.4rem; font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+  #panel .jump a { margin-right: .9rem; cursor: pointer; }
+  #sidebar { position: fixed; right: 1.6vw; top: 14vh; bottom: 12vh; width: 14px; z-index: 4; display: flex;
+    flex-direction: column; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  #sidebar.open { opacity: 1; pointer-events: auto; }
+  #sidebar a { flex: 1; position: relative; cursor: pointer; }
+  #sidebar a::before { content: ""; position: absolute; top: 0; bottom: 0; right: 5px; width: 2px; border-radius: 1px;
+    background: #4a443c; transition: background .4s, width .4s, right .4s; }
+  #sidebar a:hover::before { background: #8f8678; }
+  #sidebar a.on::before { background: #cdb48c; width: 3px; right: 4.5px; box-shadow: 0 0 8px rgba(205,180,140,.5); }
+  #sidebar a span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+    font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: #8f8678; opacity: 0; transition: opacity .3s; }
+  #sidebar a span { background: rgba(0,0,0,.85); padding: .25rem .5rem; border-radius: 2px; pointer-events: none; }
+  #sidebar a:hover span { opacity: 1; }
+  #sidebar a.on span { color: #cdb48c; }
   #panel .sect { margin: 2.6rem 0 .1rem; font-size: 1.05rem; font-style: italic; letter-spacing: .03em; color: #cdb48c;
     border-top: 1px solid #4a443c; padding-top: 1rem; }
   #panel h2 + .jump + .sect { margin-top: 1rem; }
-  #panel .tags { margin: -.4rem 0 0; font-size: .74rem; line-height: 1.5; color: #8a8174; }
-  #panel .tags span { display: inline-block; margin: 0 .5rem .3rem 0; padding: .12rem .5rem;
-    border: 1px solid #3d3832; border-radius: 3px; }
+  #panel .tags { margin: -.5rem 0 0; font-size: .76rem; line-height: 1.5; color: #7d756a; font-style: italic; }
   #credits { position: fixed; bottom: 3vh; left: 2.6vw; z-index: 4; background: none; border: 0; padding: 0;
     font: inherit; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: #8f8678;
     cursor: pointer; transition: opacity .6s; text-shadow: 0 0 8px #000; }
@@ -84,11 +103,16 @@
 </head>
 <body>
 <div id="intro">
-  <div class="course">ARCHLGY 151 &middot; Ten Things: An Archaeology of Design</div>
-  <div class="title">An Ancient Bronze Mirror, Recast</div>
-  <div class="names">Emma Zhao &amp; Vivek Patel</div>
-  <div class="about">The Met holds a 12th-century bronze mirror from Iran (42.136). To understand how it was designed and used, we cast our own at Stanford&rsquo;s Product Realization Lab and worked through it with the course&rsquo;s design tactics. Turn the mirror and click its parts to see what we did, what the originals tell us, and what we learned.</div>
-  <div class="enter" aria-label="Enter"><span class="glowdot"></span></div>
+  <div class="stage s1">
+    <div class="course">ARCHLGY 151 &middot; Ten Things: An Archaeology of Design</div>
+    <div class="title">An Ancient Bronze Mirror, Recast</div>
+    <div class="names">Emma Zhao &amp; Vivek Patel</div>
+    <div class="enter" aria-label="Continue"><span class="glowdot"></span></div>
+  </div>
+  <div class="stage s2">
+    <div class="about">The Met holds a 12th-century bronze mirror from Iran (42.136). To understand how it was designed and used, we cast our own at Stanford&rsquo;s Product Realization Lab and worked through it with the course&rsquo;s design tactics. Turn the mirror and click its parts to see what the originals tell us, what we did, and what we learned.</div>
+    <div class="enter" aria-label="Enter"><span class="glowdot"></span></div>
+  </div>
 </div>
 <div id="gate">
   <div class="msg">Camera use recommended for the full experience</div>
@@ -97,6 +121,7 @@
 <div id="hint"><span class="dot"></span><span>Drag to turn the mirror &middot; Click the knob, pattern, inscription or face to read about it</span></div>
 <div id="panel"></div>
 <button id="credits">Credits</button>
+<nav id="sidebar"></nav>
 <button id="close" aria-label="Back">&times;</button>
 
 <script type="module">
@@ -173,21 +198,6 @@ const SECTIONS = {
   "blocks": [
    [
     "#",
-    "What we did",
-    []
-   ],
-   [
-    "Designing for sand",
-    "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
-    []
-   ],
-   [
-    "Shellac, graphite, sand",
-    "We 3D printed the pattern we designed. 3D prints grip sand, so we sealed it with shellac, then brushed graphite over the design as a second release. This keeps the fine detail from filling with debris. (Shellac is made from a resin that lac insects produce, so even our release coat came from another living thing.) We then rammed sand around it and pulled. The first pull kept almost every detail, with only a few crumbs of sand breaking off the mold.",
-    []
-   ],
-   [
-    "#",
     "The originals",
     []
    ],
@@ -197,6 +207,54 @@ const SECTIONS = {
     [
      "If it wasn't here, what would I have to do?",
      "Open the black box: what is connected?"
+    ],
+    []
+   ],
+   [
+    "#",
+    "What we did",
+    []
+   ],
+   [
+    "Designing for sand",
+    "We modeled our design in CAD, scaled 2% up because bronze shrinks as it cools. Every edge has draft, a slightly angled face, so the pattern lifts out of packed sand without dragging clumps of sand from the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand.",
+    [],
+    [
+     [
+      "print",
+      "Our 3D-printed pattern, fresh off the printer. Every edge is angled slightly so it can lift out of the sand cleanly."
+     ]
+    ]
+   ],
+   [
+    "Shellac, graphite, sand",
+    "We 3D printed the pattern we designed. 3D prints grip sand, so we sealed it with shellac, then brushed graphite over the design as a second release. This keeps the fine detail from filling with debris. (Shellac is made from a resin that lac insects produce, so even our release coat came from another living thing.) We then rammed sand around it and pulled. The first pull kept almost every detail, with only a few crumbs of sand breaking off the mold.",
+    [],
+    [
+     [
+      "IMG_0313",
+      "Brushing shellac onto the print. It seals the plastic so sand won't stick to it."
+     ],
+     [
+      "graphite",
+      "Brushing graphite over the shellacked pattern in the flask, as a second release coat."
+     ],
+     [
+      "ram",
+      "Ramming sand around the pattern, packed tight so it holds every detail."
+     ],
+     [
+      "pull",
+      "Lifting the pattern out of the packed sand."
+     ],
+     [
+      "pullv1",
+      "The first mold right after the pull, with the pattern beside it."
+     ],
+     [
+      "pullv1top",
+      "Close-up of the sand mold. The animals and lettering held their shape."
+     ]
     ]
    ],
    [
@@ -210,6 +268,12 @@ const SECTIONS = {
     [
      "Open the black box: what is connected?",
      "Making-with. What other organisms, materials and people had to be recruited or remade?"
+    ],
+    [
+     [
+      "render1",
+      "The finished back. Everything you see here was set by a pattern you never see."
+     ]
     ]
    ]
   ],
@@ -258,31 +322,13 @@ const SECTIONS = {
   "blocks": [
    [
     "#",
-    "What we did",
-    []
-   ],
-   [
-    "What ours says",
-    "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals’ wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed. So the mirror did more than reflect. The back was there to bless whoever owned it.",
-    [
-     "Beware the concept of function; it only applies locally."
-    ]
-   ],
-   [
-    "Why Latin",
-    "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
-    [
-     "Innovation is not always about the future: be alert to the shock of the old."
-    ]
-   ],
-   [
-    "#",
     "The originals",
     []
    ],
    [
     "What the originals said",
     "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, no one specifically, which fits mirrors made for sale rather than to order. The wishes don’t mention gender or rank either, so anyone who could afford one could be blessed. We don’t actually know who used these mirrors. Paintings of women holding mirrors are from about 450 years later, so we can’t assume it was women. Many owners in Persian speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference).",
+    [],
     []
    ],
    [
@@ -291,6 +337,38 @@ const SECTIONS = {
     [
      "Consider the processes and performances, scenarios and personae involving an artifact.",
      "Beware the concept of function; it only applies locally."
+    ],
+    []
+   ],
+   [
+    "#",
+    "What we did",
+    []
+   ],
+   [
+    "What ours says",
+    "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals’ wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed. So the mirror did more than reflect. The back was there to bless whoever owned it.",
+    [
+     "Beware the concept of function; it only applies locally."
+    ],
+    [
+     [
+      "rename3",
+      "The inscription band on our cast: POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES."
+     ]
+    ]
+   ],
+   [
+    "Why Latin",
+    "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. The sand also shaped the letters. We had to make them thick and raised, with sloped sides, because thin lines break off in the mold. The original Arabic script had the same limits. So a lot of what we “designed” was really decided by the sand.",
+    [
+     "Innovation is not always about the future: be alert to the shock of the old."
+    ],
+    [
+     [
+      "IMG_0669",
+      "The cast back after cleaning. The letters had to be thick and raised to survive the sand."
+     ]
     ]
    ],
    [
@@ -304,7 +382,8 @@ const SECTIONS = {
     [
      "In the work of the industrial designer, what is being connected? It is often stories. Also: take the point of view of the artifact; trace its itinerary, as well as its biography.",
      "Open the black box: what is connected?"
-    ]
+    ],
+    []
    ]
   ],
   "photos": [
@@ -329,26 +408,6 @@ const SECTIONS = {
   "blocks": [
    [
     "#",
-    "What we did",
-    []
-   ],
-   [
-    "The thickest part",
-    "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
-    []
-   ],
-   [
-    "The second pour",
-    "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too. A riser is a reservoir meant to freeze last, so the shrinking happens there instead of on the mirror.",
-    []
-   ],
-   [
-    "What went wrong",
-    "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
-    []
-   ],
-   [
-    "#",
     "The originals",
     []
    ],
@@ -357,6 +416,57 @@ const SECTIONS = {
     "The central knob came from Chinese mirrors, so every maker inherited our problem. The knob had a job too: it has a hole through it for a cord, so you could hold the mirror or hang it up. Professor Shanks calls this kind of borrowing a crossover: an old solution reused for a new problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right color, and our second cast shows how easily that can be messed up. They did all this with no thermometer. Wedgwood invented a pyrometer so potters could measure kiln heat with a tool instead of judging it by eye. The mirror makers never had anything like that, so they had to judge heat by eye and by feel.",
     [
      "Be sceptical of claims for new invention."
+    ],
+    []
+   ],
+   [
+    "#",
+    "What we did",
+    []
+   ],
+   [
+    "The thickest part",
+    "Our knob is 13 mm tall on a plate only a few millimeters thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes, so as the thin plate froze around it, the knob kept shrinking, and pulled metal from the face right behind it. The thin surface caved in, which is called shrinkage depression. For us, it was a shallow dent in the center of the mirror, and our own notes had warned us that the knob would cool last.",
+    [],
+    [
+     [
+      "topv1",
+      "Our first cast, still attached to its gating. The knob in the middle is the thickest part, so it cooled last."
+     ]
+    ]
+   ],
+   [
+    "The second pour",
+    "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too. A riser is a reservoir meant to freeze last, so the shrinking happens there instead of on the mirror.",
+    [],
+    [
+     [
+      "cuttingsprue",
+      "Cutting an extra sprue into the sand, aimed at the center of the face where the first cast sank."
+     ],
+     [
+      "pullv21",
+      "The second mold, with the new gating cut in."
+     ],
+     [
+      "spruev2",
+      "The second cast, with the extra sprue and riser still attached to the face."
+     ]
+    ]
+   ],
+   [
+    "What went wrong",
+    "It sank more. The face collapsed under the riser, and the metal came out an oxidized color we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is just a guess. Off colors on bronze can come from metal poured too hot, turbulence, poor venting, or a reaction with the mold. We don’t know which happened, but we went back to the first cast. The two casts had taken about 20 hours in total. Failed casts and cut-off sprues usually get melted down and reused, which is probably why we only ever see the original makers’ successes.",
+    [],
+    [
+     [
+      "spruesink",
+      "Close-up of where the riser met the face. The metal sank around it instead of filling in."
+     ],
+     [
+      "topview2",
+      "The back of the second cast, with the off color we didn't like."
+     ]
     ]
    ],
    [
@@ -370,7 +480,8 @@ const SECTIONS = {
     [
      "Innovation is not always about the future: be alert to the shock of the old.",
      "Seek understanding through empathy."
-    ]
+    ],
+    []
    ]
   ],
   "photos": [
@@ -408,21 +519,6 @@ const SECTIONS = {
   "blocks": [
    [
     "#",
-    "What we did",
-    []
-   ],
-   [
-    "The dent",
-    "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
-    []
-   ],
-   [
-    "Polishing",
-    "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken center. It was unpleasant work even with a machine doing most of it. The metal was heavy and awkward to hold for long, it heated up every couple of minutes because of the friction, requiring us to dunk it constantly into a cold bucket of water, and the metal particles flew into our faces and we were required to wear masks to protect from the invisible particles we couldn’t even see. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing.",
-    []
-   ],
-   [
-    "#",
     "The originals",
     []
    ],
@@ -431,7 +527,8 @@ const SECTIONS = {
     "Without power tools, polishing must have been someone's main job. They also chose metals for each job. A mirror found at Siraf has a high tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. The poet Rumi wrote about polishing a wall until it shone like a mirror, clear as the sky, and about rust on the heart. Those images only work if everyone knew mirrors went dull and had to be polished again. No medieval polishing recipe survives, so the dedicated polishers are our inference. We don’t know any of their names.",
     [
      "What remains? Follow the thing past its use: who maintains it?"
-    ]
+    ],
+    []
    ],
    [
     "Where it ended up",
@@ -439,6 +536,50 @@ const SECTIONS = {
     [
      "Take the point of view of the artifact; trace its itinerary, as well as its biography.",
      "What remains?"
+    ],
+    []
+   ],
+   [
+    "#",
+    "What we did",
+    []
+   ],
+   [
+    "The dent",
+    "The first cast pulled well but cooled with a divot in the face. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it shows exactly where the original makers did it better than us.",
+    [],
+    [
+     [
+      "sinkv1",
+      "The face of our first cast, with the dent in the center from the knob cooling last."
+     ]
+    ]
+   ],
+   [
+    "Polishing",
+    "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken center. It was unpleasant work even with a machine doing most of it. The metal was heavy and awkward to hold for long, it heated up every couple of minutes because of the friction, requiring us to dunk it constantly into a cold bucket of water, and the metal particles flew into our faces and we were required to wear masks to protect from the invisible particles we couldn’t even see. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing.",
+    [],
+    [
+     [
+      "IMG_0646",
+      "Cutting the gating off at the bandsaw."
+     ],
+     [
+      "saw",
+      "Sawing off what was left of the sprue."
+     ],
+     [
+      "polish10min",
+      "The face after ten minutes on the belt sander. Still dull."
+     ],
+     [
+      "midpolish",
+      "Holding the mirror against the belt sander. It heated up fast, so we kept dunking it in water."
+     ],
+     [
+      "polish-1hr",
+      "After an hour of sanding it starts to reflect, but the sunken center still hasn't been reached."
+     ]
     ]
    ],
    [
@@ -452,13 +593,20 @@ const SECTIONS = {
     [
      "Be sceptical of claims for new invention.",
      "Follow the energy and the elements. What fuels, ores and materials does it draw on, from whose ground, through whose hands?"
-    ]
+    ],
+    []
    ],
    [
     "What we found",
     "Remaking it showed us that the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job, and dedicated polishing labor. Making the mirror opened the black box, and inside was a workshop, not a single craftsman. When you look into this face, you are looking at that work. This matters because we know that a finished object hides most of the work and the people behind it, and remaking the mirror is how we found them.",
     [
      "Beware attributing the design of an artifact to a designer at all."
+    ],
+    [
+     [
+      "render5",
+      "The finished face, dent and all."
+     ]
     ]
    ]
   ],
@@ -790,7 +938,10 @@ gate.addEventListener('click', () => {
   startCamera();
   setTimeout(() => gate.remove(), 1900);
 });
-intro.addEventListener('click', () => { if (intro.classList.contains('show')) endIntro(); });
+intro.addEventListener('click', () => {
+  if (!intro.classList.contains('show')) return;
+  if (!intro.classList.contains('step2')) intro.classList.add('step2'); else endIntro();
+});
 
 function partAt(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
@@ -876,17 +1027,33 @@ function openPart(part) {
   const labels = s.blocks.filter(b => b[0] === '#').map(b => b[1]);
   panel.innerHTML = `<h2>${s.title}</h2>` +
     (labels.length ? `<p class="jump">${labels.map((l, i) => `<a data-sect="${i}">${l}</a>`).join('')}</p>` : '') +
-    s.blocks.map(([h, t, tags = []]) => h === '#' ? `<div class="sect" id="sect${si++}">${t}</div>` : `<h3>${h}</h3><p>${t}</p>` +
-      (tags.length ? `<p class="tags">${tags.map(x => `<span>Tactic: ${x}</span>`).join('')}</p>` : '')).join('') +
-    s.photos.map(([f, c]) => `<figure><img src="img/${f}.jpg" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('') +
+    s.blocks.map(([h, t, tags = [], photos = []]) => h === '#' ? `<div class="sect" id="sect${si++}">${t}</div>` : `<h3>${h}</h3><p>${t}</p>` +
+      (tags.length ? `<p class="tags">Tactic${tags.length > 1 ? 's' : ''}: ${tags.join(' · ')}</p>` : '') +
+      photos.map(([f, c]) => `<figure><img src="img/${f}.jpg" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')).join('') +
     `<h3>Sources</h3><p class="src">` + s.sources.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>') + `</p>`;
-  panel.querySelectorAll('.jump a').forEach(a => a.onclick = () =>
-    panel.scrollTo({ top: document.getElementById('sect' + a.dataset.sect).offsetTop - 30, behavior: 'smooth' }));
-  panel.scrollTop = 0;
+  sidebar.innerHTML = labels.map((l, i) => `<a data-sect="${i}"><span>${l}</span></a>`).join('');
+  panel.querySelectorAll('.jump a').forEach(a => a.onclick = () => goSect(a.dataset.sect));
+  sidebar.querySelectorAll('a').forEach(a => a.onclick = () => goSect(a.dataset.sect));
+  sidebar.classList.toggle('open', labels.length > 0);
+  panel.scrollTop = 0; markSect();
   panel.classList.add('open'); closeBtn.classList.add('open');
   placeFocus(part);
   velX = velY = 0;
 }
+
+const sidebar = document.getElementById('sidebar');
+function goSect(i) {
+  panel.scrollTo({ top: document.getElementById('sect' + i).offsetTop - 30, behavior: 'smooth' });
+}
+function markSect() {
+  const marks = panel.querySelectorAll('.sect');
+  if (!marks.length) return;
+  let cur = 0;
+  marks.forEach((m, i) => { if (m.offsetTop - panel.scrollTop < innerHeight * 0.45) cur = i; });
+  if (panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 4) cur = marks.length - 1;
+  sidebar.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur));
+}
+panel.addEventListener('scroll', markSect);
 
 const creditsBtn = document.getElementById('credits');
 creditsBtn.onclick = () => {
@@ -898,7 +1065,7 @@ creditsBtn.onclick = () => {
 function closePart() {
   if (!focus) return;
   focus = null; wheelAcc = 0;
-  panel.classList.remove('open'); closeBtn.classList.remove('open');
+  panel.classList.remove('open'); closeBtn.classList.remove('open'); sidebar.classList.remove('open');
   target.dist = HOME_DIST; target.pos.set(0, 0, 0); target.quat = null;
 }
 
@@ -918,7 +1085,7 @@ function tick() {
   spin.position.lerp(target.pos, ease);
   camera.position.z += (target.dist - camera.position.z) * ease;
   mirror.position.y = Math.sin(t * 0.8) * 0.012;
-  if (focus === 'pattern' || focus === 'inscription') mirror.rotation.z += dt * 0.06;   // turns in place, counter-clockwise
+  if (focus === 'pattern' || focus === 'inscription' || focus === 'face') mirror.rotation.z += dt * 0.06;   // turns in place, counter-clockwise
 
 
   const k = 1 - Math.pow(0.001, dt);
