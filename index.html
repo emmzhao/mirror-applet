@@ -345,15 +345,25 @@ const bgMat = new THREE.ShaderMaterial({
   fragmentShader: `
     uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
     ${NOISE_GLSL}
+    float h13(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
     void main(){
       vec2 c = (vUv - .5) * vec2(uRes.x/uRes.y, 1.);
       float vig = 1. - smoothstep(0., 1.1, length(c) * 1.15);
       float smoke = fbm(c * 1.6 + vec2(uTime * .015, -uTime * .01) + fbm(c * 3. - uTime * .02));
       vec3 col = vec3(.022, .019, .017) + vec3(.05, .043, .037) * vig;
       col += vec3(.07, .06, .052) * (smoke - .45) * (.35 + vig);
-      float grain = hash(floor(gl_FragCoord.xy / 1.5) + floor(uTime * 24.) * 17.13) - .5;
-      col += grain * .11;
-      float dust = step(.9985, hash(floor(gl_FragCoord.xy * .5) + 3.1)) * .05;   // a few static specks
+      // film-like grain: a pattern-free hash (no sin), two samples for a softer bell-shaped spread,
+      // plus a faint 2-pixel clump layer; it lives mostly in the outer half of the screen
+      float fr = mod(floor(uTime * 24.), 509.);
+      vec2 fc = gl_FragCoord.xy;
+      float g = h13(vec3(fc, fr)) + h13(vec3(fc + 71.3, fr + 3.7)) - 1.;
+      vec2 cf = fc * .5 + vec2(h13(vec3(fr, 1., 2.)), h13(vec3(fr, 5., 9.))) * 50.;
+      vec2 ci = floor(cf), cfr = smoothstep(0., 1., fract(cf));
+      float clump = mix(mix(h13(vec3(ci, fr)), h13(vec3(ci + vec2(1, 0), fr)), cfr.x),
+                        mix(h13(vec3(ci + vec2(0, 1), fr)), h13(vec3(ci + vec2(1, 1), fr)), cfr.x), cfr.y) - .5;
+      float edge = smoothstep(.45, 1.15, length(vUv * 2. - 1.));
+      col += (g * .09 + clump * .07) * (.15 + .85 * edge);
+      float dust = step(.9988, h13(vec3(floor(fc * .5), 7.))) * .04 * edge;   // a few static specks
       gl_FragColor = vec4(max(col + dust, 0.), 1.);
     }`,
   depthTest: false, depthWrite: false, toneMapped: false,
