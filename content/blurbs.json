@@ -96,6 +96,14 @@
           [],
           [
             [
+              "design-initial",
+              "Our first design. It follows the layout of the originals: a ring of leaves around the knob, four owl-wolf hybrids running through eucalyptus, and the blessing band around the edge."
+            ],
+            [
+              "design-dxf",
+              "The line drawing we made from that design and saved as a DXF file to bring into CAD. Every shape is a closed outline so it could be raised into relief."
+            ],
+            [
               "print",
               "Our 3D-printed pattern, fresh off the printer. Every edge is angled slightly so it can lift out of the sand cleanly."
             ]
@@ -144,46 +152,7 @@
             "Open the black box: what is connected?",
             "Making-with. What other organisms, materials and people had to be recruited or remade?"
           ],
-          [
-            [
-              "render1",
-              "The finished back. Everything you see here was set by a pattern you never see."
-            ]
-          ]
-        ]
-      ],
-      "photos": [
-        [
-          "render4",
-          "The finished back"
-        ],
-        [
-          "print",
-          "The 3D-printed pattern"
-        ],
-        [
-          "shellac",
-          "Shellac"
-        ],
-        [
-          "graphite",
-          "Graphite"
-        ],
-        [
-          "ram",
-          "Ramming up"
-        ],
-        [
-          "pullv1",
-          "First pull"
-        ],
-        [
-          "pullv1top",
-          "Detail held in the sand"
-        ],
-        [
-          "topv1",
-          "First cast"
+          []
         ]
       ],
       "sources": [
@@ -259,16 +228,6 @@
             "Open the black box: what is connected?"
           ],
           []
-        ]
-      ],
-      "photos": [
-        [
-          "rename3",
-          "The inscription band"
-        ],
-        [
-          "pullv1top",
-          "Lettering held in the sand"
         ]
       ],
       "sources": [
@@ -357,28 +316,6 @@
             "Seek understanding through empathy."
           ],
           []
-        ]
-      ],
-      "photos": [
-        [
-          "spruev2",
-          "Second pour: the extra sprue and riser"
-        ],
-        [
-          "spruesink",
-          "Where the second cast collapsed"
-        ],
-        [
-          "topview2",
-          "Second cast"
-        ],
-        [
-          "cuttingsprue",
-          "Cutting off the sprue"
-        ],
-        [
-          "saw",
-          "Sawing off the gating"
         ]
       ],
       "sources": [
@@ -477,34 +414,7 @@
           [
             "Beware attributing the design of an artifact to a designer at all."
           ],
-          [
-            [
-              "render5",
-              "The finished face, dent and all."
-            ]
-          ]
-        ]
-      ],
-      "photos": [
-        [
-          "sinkv1",
-          "Sink on the face, first cast"
-        ],
-        [
-          "polish10min",
-          "Belt sanding, 10 minutes"
-        ],
-        [
-          "midpolish",
-          "Mid-polish"
-        ],
-        [
-          "polish-1hr",
-          "After an hour"
-        ],
-        [
-          "render5",
-          "The finished face"
+          []
         ]
       ],
       "sources": [
@@ -520,6 +430,14 @@
   "credits": "Emma Zhao and Vivek Patel, work split evenly. Cast at Stanford’s Product Realization Lab with help from PRL CA’s: in particular Bear and Becky. Tools: CAD, 3D printer, shellac, graphite, sand, furnace, saw, belt sander, sandpaper. Form of project: we wanted to make an interactive website so you can turn the mirror around yourself, the way its owners would have, and the camera puts your own face in it, so you’re the owner that the inscription is blessing.",
   "block_photos": {
     "Designing for sand": [
+      [
+        "design-initial",
+        "Our first design. It follows the layout of the originals: a ring of leaves around the knob, four owl-wolf hybrids running through eucalyptus, and the blessing band around the edge."
+      ],
+      [
+        "design-dxf",
+        "The line drawing we made from that design and saved as a DXF file to bring into CAD. Every shape is a closed outline so it could be raised into relief."
+      ],
       [
         "print",
         "Our 3D-printed pattern, fresh off the printer. Every edge is angled slightly so it can lift out of the sand cleanly."
@@ -549,12 +467,6 @@
       [
         "pullv1top",
         "Close-up of the sand mold. The animals and lettering held their shape."
-      ]
-    ],
-    "What the pattern hides": [
-      [
-        "render1",
-        "The finished back. Everything you see here was set by a pattern you never see."
       ]
     ],
     "What ours says": [
@@ -625,12 +537,6 @@
       [
         "polish-1hr",
         "After an hour of sanding it starts to reflect, but the sunken center still hasn't been reached."
-      ]
-    ],
-    "What we found": [
-      [
-        "render5",
-        "The finished face, dent and all."
       ]
     ]
   }
