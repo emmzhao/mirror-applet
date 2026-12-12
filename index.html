@@ -29,6 +29,23 @@
   #close.open { opacity: 1; pointer-events: auto; }
   #panel::-webkit-scrollbar { width: 0; }
   #panel .src { font-size: .8rem; line-height: 1.7; }
+  #intro { position: fixed; inset: 0; z-index: 5; background: rgba(0,0,0,.88); pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+    font-family: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif; font-weight: 300; color: #d8cfc1;
+    text-align: center; transition: opacity 3.6s ease; }
+  #intro.gone { opacity: 0; }
+  #intro > * { opacity: 0; animation: introIn 1.6s ease forwards; }
+  #intro .course { font-size: .7rem; letter-spacing: .38em; text-transform: uppercase; color: #a49a8b; }
+  #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .35s; }
+  #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: .7s; }
+  @keyframes introIn { to { opacity: 1; } }
+  #hint { position: fixed; top: 3.4vh; right: 2.6vw; z-index: 4; display: flex; align-items: center; gap: .7em;
+    font-size: .74rem; letter-spacing: .05em; color: #bdb3a4; pointer-events: none; opacity: 0;
+    transition: opacity 1.4s ease; text-shadow: 0 0 10px #000, 0 0 3px #000; }
+  #hint.show { opacity: 1; }
+  #hint .dot { width: 6px; height: 6px; border-radius: 50%; background: #ffeccf; flex: none;
+    box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 16px 4px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .35; box-shadow: 0 0 3px 1px rgba(255,236,207,.4); } }
   #panel a { color: #a89c8a; text-decoration: none; border-bottom: 1px solid #4a443c; }
 </style>
 <script type="importmap">
@@ -39,6 +56,12 @@
 </script>
 </head>
 <body>
+<div id="intro">
+  <div class="course">Archaeology 151 &middot; Ten Things</div>
+  <div class="title">An Ancient Bronze Mirror, Recast</div>
+  <div class="names">Emma &amp; Vivek</div>
+</div>
+<div id="hint"><span class="dot"></span><span>Drag to turn the mirror &middot; Click the knob, pattern, inscription or face to read about it</span></div>
 <div id="panel"></div>
 <button id="close" aria-label="Back">&times;</button>
 
@@ -456,20 +479,18 @@ const faceMat = new THREE.ShaderMaterial({
       vec4 det = texture2D(uDetail, vUv);
       float fine = det.r - .5, med = det.g - .5, low = det.b;
       float dent = exp(-dot(p, p) / .05);
-      // the camera image lies flat on the mirror, so tilting the mirror tilts your face with it;
-      // its 'up' is re-aimed at screen-up every frame, so you are always right side up
-      vec3 N = normalize(vN), Tx = normalize(vTx), Ty = normalize(vTy);
-      vec3 up = vec3(0., 1., 0.) - N * N.y, rt = vec3(1., 0., 0.) - N * N.x;
-      vec2 dU = vec2(dot(up, Tx), dot(up, Ty)), dR = vec2(dot(rt, Tx), dot(rt, Ty));
-      dU = length(dU) > 1e-4 ? normalize(dU) : vec2(0., 1.);
-      dR = length(dR) > 1e-4 ? normalize(dR) : vec2(1., 0.);
-      vec2 xy = vec2(dot(p, dR), dot(p, dU)) * .9;
-      vec2 q = vec2(.5 - xy.x * .5, .5 + xy.y * .5);               // mirror-reversed
-      float facing = smoothstep(0., .35, N.z);                      // dims as it turns away from you
+      // a real flat mirror: bounce the view ray off the surface and look up where it lands in the camera
+      // image, so turning the mirror swings the view across what's around you. No bumps, so nothing warps.
+      vec3 N = normalize(vN);
+      vec3 R = reflect(normalize(vPos), N);
+      const float K = .42;                                         // how wide the camera's view feels
+      vec2 xy = R.xy / max(R.z, .05) / K;
+      vec2 q = vec2(.5 - xy.x * .5, .5 + xy.y * .5);               // mirror-reversed, always upright
+      float inView = smoothstep(.0, .25, R.z) * (1. - smoothstep(.85, 1.15, max(abs(xy.x), abs(xy.y))));
       vec3 room = mix(vec3(.1, .09, .085), vec3(.5, .45, .4), smoothstep(-1.2, 1.4, xy.y + .4 * fbm(xy * 1.5 + uTime * .02)));
       vec3 refl = room;
-      if (uHasVideo > .5) refl = texture2D(uVideo, clamp(q, 0., 1.) * uVidX.xy + uVidX.zw).rgb;
-      refl *= mix(.45, 1., facing);
+      if (uHasVideo > .5) refl = mix(room, texture2D(uVideo, clamp(q, 0., 1.) * uVidX.xy + uVidX.zw).rgb, inView);
+      else refl = mix(room * .8, room * 1.4, inView * (1. - smoothstep(0., .6, length(xy))));
       // same metal as the back: a greyed, pale bronze rather than copper
       vec3 bronze = vec3(1., .89, .79);
       float lr = dot(refl, vec3(.299, .587, .114));
@@ -559,6 +580,16 @@ const ndc = new THREE.Vector2();
 let dragging = false, down = null, last = null, focus = null, hover = null, openedAt = 0;
 let velX = 0, velY = 0;
 const IDLE_SPIN = 0.0025;
+const intro = document.getElementById('intro'), hint = document.getElementById('hint');
+let spinFrom = 4.8;                                   // seconds: when the idle spin starts easing in
+let introDone = false;
+function endIntro(fast) {
+  if (introDone) return; introDone = true;
+  if (fast) { intro.style.transitionDuration = '1.2s'; spinFrom = Math.min(spinFrom, clock.elapsedTime + 0.8); }
+  intro.classList.add('gone');
+  setTimeout(() => intro.remove(), fast ? 1300 : 3700);
+}
+setTimeout(() => endIntro(false), 3000);
 
 function partAt(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
@@ -581,6 +612,7 @@ function rotateBy(dx, dy) {
 }
 
 el.addEventListener('pointerdown', e => {
+  endIntro(true);
   down = { x: e.clientX, y: e.clientY }; last = { ...down };
   dragging = true; velX = velY = 0; el.setPointerCapture(e.pointerId);
 });
@@ -666,7 +698,7 @@ function tick() {
     if (target.quat) spin.quaternion.slerp(target.quat, ease);
     else {
       rotateBy(velX, velY); velX *= 0.94; velY *= 0.94;
-      if (Math.abs(velX) + Math.abs(velY) < 0.001) rotateBy(IDLE_SPIN, 0);
+      if (Math.abs(velX) + Math.abs(velY) < 0.001) rotateBy(IDLE_SPIN * THREE.MathUtils.smoothstep(t, spinFrom, spinFrom + 2.5), 0);
     }
   }
   spin.position.lerp(target.pos, ease);
@@ -678,6 +710,7 @@ function tick() {
   const k = 1 - Math.pow(0.001, dt);
   for (const name in glowU) glowU[name].value += ((hover === name ? 1 : 0) - glowU[name].value) * k;
 
+  hint.classList.toggle('show', introDone && t > spinFrom + 1 && !focus);
   uTime.value = t;
   bgMat.uniforms.uTime.value = t;
   renderer.render(scene, camera);
