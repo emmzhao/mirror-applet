@@ -32,12 +32,12 @@
   #intro { position: fixed; inset: 0; z-index: 5; background: rgba(0,0,0,.88); pointer-events: none;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
     font-family: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif; font-weight: 300; color: #d8cfc1;
-    text-align: center; transition: opacity 3.6s ease; }
+    text-align: center; transition: opacity 5s ease; }
   #intro.gone { opacity: 0; }
-  #intro > * { opacity: 0; animation: introIn 1.6s ease forwards; }
+  #intro > * { opacity: 0; animation: introIn 3s ease forwards; }
   #intro .course { font-size: .7rem; letter-spacing: .38em; text-transform: uppercase; color: #a49a8b; }
-  #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .35s; }
-  #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: .7s; }
+  #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .7s; }
+  #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: 1.4s; }
   @keyframes introIn { to { opacity: 1; } }
   #hint { position: fixed; top: 3.4vh; right: 2.6vw; z-index: 4; display: flex; align-items: center; gap: .7em;
     font-size: .74rem; letter-spacing: .05em; color: #bdb3a4; pointer-events: none; opacity: 0;
@@ -57,9 +57,9 @@
 </head>
 <body>
 <div id="intro">
-  <div class="course">Archaeology 151 &middot; Ten Things</div>
+  <div class="course">ARCHLGY 151 &middot; Ten Things: An Archaeology of Design</div>
   <div class="title">An Ancient Bronze Mirror, Recast</div>
-  <div class="names">Emma &amp; Vivek</div>
+  <div class="names">Emma Zhao &amp; Vivek Patel</div>
 </div>
 <div id="hint"><span class="dot"></span><span>Drag to turn the mirror &middot; Click the knob, pattern, inscription or face to read about it</span></div>
 <div id="panel"></div>
@@ -314,7 +314,7 @@ const SECTIONS = {
 
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.NeutralToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -581,15 +581,15 @@ let dragging = false, down = null, last = null, focus = null, hover = null, open
 let velX = 0, velY = 0;
 const IDLE_SPIN = 0.0025;
 const intro = document.getElementById('intro'), hint = document.getElementById('hint');
-let spinFrom = 4.8;                                   // seconds: when the idle spin starts easing in
+let spinFrom = 9.5;                                   // seconds: when the idle spin starts easing in
 let introDone = false;
 function endIntro(fast) {
   if (introDone) return; introDone = true;
   if (fast) { intro.style.transitionDuration = '1.2s'; spinFrom = Math.min(spinFrom, clock.elapsedTime + 0.8); }
   intro.classList.add('gone');
-  setTimeout(() => intro.remove(), fast ? 1300 : 3700);
+  setTimeout(() => intro.remove(), fast ? 1300 : 5100);
 }
-setTimeout(() => endIntro(false), 3000);
+setTimeout(() => endIntro(false), 7000);
 
 function partAt(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
