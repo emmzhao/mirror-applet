@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mirror</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #e9e2d6;
+    font-family: "Iowan Old Style", Georgia, serif; }
+  canvas { display: block; cursor: grab; touch-action: none; }
+  canvas.dragging { cursor: grabbing; }
+  canvas.hot { cursor: pointer; }
+  #panel { position: fixed; top: 0; right: 0; width: 50vw; height: 100vh; overflow-y: auto;
+    box-sizing: border-box; padding: 12vh 6vw 10vh 2vw; opacity: 0; transform: translateX(40px);
+    pointer-events: none; transition: opacity .6s ease, transform .6s ease;
+    padding-left: 6vw;
+    background: linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 30%, rgba(0,0,0,.62) 70%);
+    text-shadow: 0 0 18px #000, 0 0 6px #000, 0 0 2px #000; }
+  #panel.open { opacity: 1; transform: none; pointer-events: auto; }
+  #panel h2 { font-weight: normal; font-size: 2rem; margin: 0 0 1.5rem; letter-spacing: .02em; }
+  #panel p { line-height: 1.65; font-size: 1.02rem; color: #cfc6b8; max-width: 34em; }
+  #panel h3 { font-weight: normal; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase;
+    color: #8f8678; margin: 2.2rem 0 .6rem; }
+  #panel figure { margin: 1.4rem 0; }
+  #panel img { width: 100%; max-width: 34em; display: block; border-radius: 2px; }
+  #panel figcaption { font-size: .8rem; color: #8f8678; margin-top: .4rem; }
+  #close { position: fixed; top: 4vh; right: 3vw; background: none; border: 0; color: #8f8678;
+    font-size: 1.8rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .6s; }
+  #close.open { opacity: 1; pointer-events: auto; }
+  #panel::-webkit-scrollbar { width: 0; }
+  #panel .src { font-size: .8rem; line-height: 1.7; }
+  #panel a { color: #a89c8a; text-decoration: none; border-bottom: 1px solid #4a443c; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="panel"></div>
+<button id="close" aria-label="Back">&times;</button>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------- content (generated from content/blurbs.json) ----------
+const SRC = {
+ "chvorinov": [
+  "Chvorinov's rule",
+  "https://en.wikipedia.org/wiki/Chvorinov%27s_rule"
+ ],
+ "riser": [
+  "Riser (casting)",
+  "https://en.wikipedia.org/wiki/Riser_(casting)"
+ ],
+ "nffs": [
+  "NFFS: Why shrinkage shows up where it does",
+  "https://www.nffs.org/news/why-shrinkage-shows-up-where-it-does"
+ ],
+ "defect": [
+  "Casting defect",
+  "https://en.wikipedia.org/wiki/Casting_defect"
+ ],
+ "met": [
+  "The Met, mirror 42.136",
+  "https://www.metmuseum.org/art/collection/search/450492"
+ ],
+ "sphinx": [
+  "The Met, sphinx mirror (Beyazit)",
+  "https://www.metmuseum.org/art/collection/search/446680"
+ ],
+ "laniece": [
+  "La Niece, Sand casting in the Islamic world (2016)",
+  "https://edition-topoi.org/article/1019-sand-casting-in-the-islamic-world"
+ ],
+ "iranica": [
+  "Allan, Bronze ii. In Islamic Iran (Encyclopaedia Iranica)",
+  "https://www.iranicaonline.org/articles/bronze-ii/"
+ ],
+ "aranmula": [
+  "Aranmula kannadi",
+  "https://en.wikipedia.org/wiki/Aranmula_kannadi"
+ ]
+};
+const SECTIONS = {
+ "pattern": {
+  "title": "The design",
+  "blocks": [
+   [
+    "Designing for sand",
+    "We traced our design and built it in CAD, scaled 2% up because bronze shrinks as it cools. Every edge got draft, a slight slope, so the pattern lifts out of packed sand without dragging grains out of the corners. The layout follows 12th-century mirrors: a ring of leaves around the knob, then four owl-wolf hybrids running clockwise through eucalyptus. The hybrids stand in for the sphinxes and running animals on the originals. We kept every shape solid and simple, because fine lines don't survive sand."
+   ],
+   [
+    "Shellac, graphite, sand",
+    "We 3D printed the pattern. A detailed print grips sand, so we sealed it with shellac, then brushed graphite over the design as a second release, to keep the fine detail from filling with debris. We rammed sand around it and pulled. The first pull kept almost every detail, with only a little fallout, crumbs of sand breaking off the mould. The detail survived because the pattern was smooth and sloped, not because sand is forgiving."
+   ],
+   [
+    "One model, many mirrors",
+    "Sand casting reached Iran around the 11th century, and a two-part sand mould lets one model make many near-identical copies. Museums hold many mirrors with near-identical backs, which fits production for a wide market. So the careful, costly step was the model, made once. Like Wedgwood's moulded figurines, one good model meant consistent copies for buyers. Shanks asks of any tool: if this thing weren't here, what would one have to do? Without our printer and CAD, someone carved that model by hand, cutting every slope by eye. We have always been cyborgs. Their hands and tools did what our machines did for us."
+   ],
+   [
+    "Opening the black box",
+    "A finished mirror is a black box: you see the output, not the inputs. Shanks's way in is to look at what the thing is connected to, and to focus on process, as he does with the pyramid. The pattern is the most hidden input of all. You never see it in the finished mirror, yet it decides everything you do see. Making it ourselves connected the back to CAD, draft angles, shellac, graphite and sand. That is the method of this whole project: remake the object to see the work it hides."
+   ]
+  ],
+  "photos": [
+   [
+    "render4",
+    "The finished back"
+   ],
+   [
+    "print",
+    "The 3D-printed pattern"
+   ],
+   [
+    "shellac",
+    "Shellac"
+   ],
+   [
+    "graphite",
+    "Graphite"
+   ],
+   [
+    "ram",
+    "Ramming up"
+   ],
+   [
+    "pullv1",
+    "First pull"
+   ],
+   [
+    "pullv1top",
+    "Detail held in the sand"
+   ],
+   [
+    "topv1",
+    "First cast"
+   ]
+  ],
+  "sources": [
+   "laniece",
+   "sphinx",
+   "met"
+  ]
+ },
+ "inscription": {
+  "title": "The inscription",
+  "blocks": [
+   [
+    "What the originals said",
+    "The Met's mirror carries a band of decorative Arabic script listing twelve good wishes for an unnamed owner. It blesses whoever holds it, not a named patron, which fits mirrors made for sale rather than to order. Many owners in Persian-speaking Iran may have recognised the Arabic as formal and lucky without reading every word (our inference)."
+   ],
+   [
+    "What ours says",
+    "POSSESSORI · PROSPERITAS · SALUS · GAUDIUM · QUIES: to its owner, success, health, joy and rest. These are modern versions of the originals' wishes, and like them they name no one. Whoever holds the mirror is the owner being blessed."
+   ],
+   [
+    "Why Latin, and why these letters",
+    "We wanted the relationship the originals had with Arabic: a formal language most owners recognise but don't read. Wedgwood did something similar when he sold ancient style to modern buyers, an old form carrying prestige into a new market. That is the shock of the old. Sand shaped the letters as much as meaning did. They became bold, raised forms sloped on every side, because thin strokes crumble out of the mould. The originals' script was shaped by the same limits."
+   ],
+   [
+    "A band that gathers the world",
+    "Shanks follows a perfume jar to show how one object gathers distant places through its making, trade and use: its powers of association. The mirror's back does the same. The original joins a knob form from China, Arabic blessings for Persian-speaking owners and tin imported from southeast Asia. Ours adds Latin, eucalyptus from Australia, owl-wolf hybrids from our own sketches and a 3D printer in a California lab. Read this way, the inscription is less a message than a map of connections."
+   ]
+  ],
+  "photos": [
+   [
+    "rename3",
+    "The inscription band"
+   ],
+   [
+    "pullv1top",
+    "Lettering held in the sand"
+   ]
+  ],
+  "sources": [
+   "met",
+   "iranica"
+  ]
+ },
+ "knob": {
+  "title": "The knob",
+  "blocks": [
+   [
+    "The thickest part",
+    "Our knob is 13 mm tall on a plate only a few millimetres thick. In molten bronze, thickness means time: the more volume a part has for its surface area, the longer it stays liquid. Bronze also shrinks as it freezes. As the thin plate froze around it, the knob kept shrinking and pulled metal from the one place still soft, the face right behind it. The thin surface caved in. Foundries call this a shrinkage depression. For us it was a shallow dent in the centre of the mirror, and our own CAD notes had warned that the knob would cool last."
+   ],
+   [
+    "The second pour",
+    "We rammed up the same pattern again, already shellacked, with fresh graphite, and changed the gating. We made the sprue, the channel the metal pours down, thicker, so it would stay liquid longer and keep pushing metal into the shrinking casting. We cut an extra sprue into the flat side to feed hot metal straight to the area that sank. We added a riser there too: a reservoir meant to freeze last, so the shrinking draws from it instead of the mirror."
+   ],
+   [
+    "Worse, not better",
+    "It sank more. The face collapsed under the riser, and the metal came out an oxidised colour we didn't like. Our best guess is that the riser added mass at the exact spot that needed to cool evenly, then froze before it could feed it, making a bigger hot spot instead of curing one. We didn't measure temperatures, so this is an inference. Off colours on bronze can come from metal poured too hot, turbulence, poor venting or a reaction with the mould. We can't say which happened. We went back to the first cast. The two casts had taken about 20 hours."
+   ],
+   [
+    "What they must have known",
+    "The central knob came from Chinese mirrors, so every maker inherited our problem. Yet flat-faced mirrors were sold widely, so workshops had solved it in a way they could repeat: where to pour, how hot, how thick. They also controlled the alloy closely enough that mirror after mirror came out the right colour, and our second cast shows how easily that slips. They did all this with no thermometer. Wedgwood's pyrometer moved the potter's judgement of heat out of the eye and into an instrument. The mirror founders never made that move. Their knowledge lived in their eyes and hands."
+   ],
+   [
+    "Wedgwood, in reverse",
+    "Wedgwood copied ancient vases to prove modern potters could match the ancients. We copied a 12th-century mirror with a modern lab, instruments and trained staff, and couldn't match it in two tries. The failures were the most useful part. Shanks uses empathy as a method: put yourself through what past people went through. Watching our mirror sink twice taught us what the founders had to solve, and roughly how hard it was."
+   ]
+  ],
+  "photos": [
+   [
+    "spruev2",
+    "Second pour: the extra sprue and riser"
+   ],
+   [
+    "spruesink",
+    "Where the second cast collapsed"
+   ],
+   [
+    "topview2",
+    "Second cast"
+   ],
+   [
+    "cuttingsprue",
+    "Cutting off the sprue"
+   ],
+   [
+    "saw",
+    "Sawing off the gating"
+   ]
+  ],
+  "sources": [
+   "chvorinov",
+   "riser",
+   "nffs",
+   "defect",
+   "met"
+  ]
+ },
+ "face": {
+  "title": "The reflection",
+  "blocks": [
+   [
+    "The dent",
+    "The first cast pulled well but cooled with a sink in the face, right behind the knob. The second came out worse, so we kept the first. We left the dent visible here instead of hiding it. It is the most honest record of what the metal did, and it marks exactly where a 12th-century maker had to be better than us."
+   ],
+   [
+    "Polishing",
+    "We sawed off the sprue and gating, then took the face to a belt sander. Progress was slow. After an hour it was starting to reflect, and we still hadn't reached the sunken centre. It was unpleasant work even with a machine doing most of it. In Aranmula, India, metal mirrors are still polished entirely by hand, for days, with a paste of rice bran and oil. Our belt sander makes the comparison plain. We have always been cyborgs, and this face shows how much work the tool was doing."
+   ],
+   [
+    "What they must have done",
+    "Without power tools, polishing must have been someone's job, a stage of its own. They also chose metals for each job. A mirror found at Siraf has a high-tin reflecting face on a brass back, using a whiter, harder metal only where reflection mattered. And bronze dulls, so a mirror had to be repolished throughout its life. Owning one meant keeping it up. No medieval polishing recipe survives, so the dedicated polishers are our inference."
+   ],
+   [
+    "The machine behind the reflection",
+    "Shanks argues that a machine built the pyramids, and the machine was invisible: people organised into divided tasks. A mirror workshop is a small megamachine, with model-making, moulding, pouring, chasing and polishing as separate jobs. The reflection is its visible output. It is also a system in the way Edison's light bulb was. The bulb only worked with wiring, power and a research lab behind it. A reflection needs imported tin, casting know-how, hours of polishing and a lifetime of repolishing. No single maker or tool makes it reflect."
+   ],
+   [
+    "What we found",
+    "Wedgwood's copies proved modern skill could match the ancients. Ours showed the opposite: the original mirror was the product of a system our tools didn't replace. That system had tested gating, an embodied sense of heat, metals chosen for each job and dedicated polishing labour. Making the mirror opened the black box, and inside was a workshop, not a lone craftsman. When you look into this face, you are looking at that work."
+   ]
+  ],
+  "photos": [
+   [
+    "sinkv1",
+    "Sink on the face, first cast"
+   ],
+   [
+    "polish10min",
+    "Belt sanding, 10 minutes"
+   ],
+   [
+    "midpolish",
+    "Mid-polish"
+   ],
+   [
+    "polish-1hr",
+    "After an hour"
+   ],
+   [
+    "render5",
+    "The finished face"
+   ]
+  ],
+  "sources": [
+   "aranmula",
+   "iranica"
+  ]
+ }
+};
+
+// ---------- scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.01, 100);
+const HOME_DIST = 4.7;
+camera.position.set(0, 0, HOME_DIST);
+const key = new THREE.DirectionalLight(0xfff1dc, 2.2); key.position.set(-2.5, 3, 3); scene.add(key);
+const fill = new THREE.DirectionalLight(0xffe2c0, 0.5); fill.position.set(3, -1, 2); scene.add(fill);
+const rimL = new THREE.DirectionalLight(0xffffff, 0.8); rimL.position.set(-1, 1, -4); scene.add(rimL);
+
+const NOISE_GLSL = `
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+    return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+  float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a*noise(p); p *= 2.03; a *= .5; } return v; }`;
+
+// ---------- background: a dark, grainy, slowly moving void ----------
+const bgMat = new THREE.ShaderMaterial({
+  uniforms: { uTime: { value: 0 }, uRes: { value: new THREE.Vector2(innerWidth, innerHeight) } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }`,
+  fragmentShader: `
+    uniform float uTime; uniform vec2 uRes; varying vec2 vUv;
+    ${NOISE_GLSL}
+    void main(){
+      vec2 c = (vUv - .5) * vec2(uRes.x/uRes.y, 1.);
+      float vig = 1. - smoothstep(0., 1.1, length(c) * 1.15);
+      float smoke = fbm(c * 1.6 + vec2(uTime * .015, -uTime * .01) + fbm(c * 3. - uTime * .02));
+      vec3 col = vec3(.022, .019, .017) + vec3(.05, .043, .037) * vig;
+      col += vec3(.07, .06, .052) * (smoke - .45) * (.35 + vig);
+      float grain = hash(floor(gl_FragCoord.xy / 1.5) + floor(uTime * 24.) * 17.13) - .5;
+      col += grain * .11;
+      float dust = step(.9985, hash(floor(gl_FragCoord.xy * .5) + 3.1)) * .05;   // a few static specks
+      gl_FragColor = vec4(max(col + dust, 0.), 1.);
+    }`,
+  depthTest: false, depthWrite: false, toneMapped: false,
+});
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
+bg.frustumCulled = false; bg.renderOrder = -1;
+scene.add(bg);
+
+// ---------- mirror (units: radius = 1 = 75 mm) ----------
+const MM = 1 / 75;
+const THICK = 3.2 * MM;
+const RELIEF = 1.5 * MM;               // height of the raised design
+const KNOB_R = 15 * MM, KNOB_H = 13 * MM;
+const TOP = THICK / 2;                 // z of the back's recessed field
+
+const mirror = new THREE.Group();
+const spin = new THREE.Group();        // drag + idle rotation live here
+spin.add(mirror); scene.add(spin);
+
+const loader = new THREE.TextureLoader();
+const tex = (f, srgb) => { const t = loader.load(f); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const colorTex = tex('img/back-texture.png', true);
+const heightTex = tex('img/back-height.png');
+const normalTex = tex('img/back-normal.png');
+const edgeTex = tex('img/edge-texture.jpg', true); edgeTex.wrapS = THREE.RepeatWrapping;
+const edgeBump = tex('img/edge-texture.jpg'); edgeBump.wrapS = THREE.RepeatWrapping;
+const faceDetail = tex('img/face-detail.png');
+
+const GLOW_COLOR = new THREE.Color(1.0, 0.92, 0.8);
+const uTime = { value: 0 };
+// one glow amount per feature; the running outline is drawn in each material's shader
+const glowU = { knob: { value: 0 }, pattern: { value: 0 }, inscription: { value: 0 }, face: { value: 0 } };
+
+// back: outline = edges of the height map (design lines, letters, rings, scallops), with light running along them
+const RINGS = { knob: [-1, 0.215], pattern: [0.19, 0.68], inscription: [0.68, 1.01] };
+const backMat = new THREE.MeshStandardMaterial({
+  map: colorTex, displacementMap: heightTex, displacementScale: RELIEF,
+  normalMap: normalTex, normalScale: new THREE.Vector2(1.2, 1.2),
+  alphaTest: 0.5, metalness: 0.35, roughness: 0.45 });
+backMat.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, { uTime, uH: { value: heightTex }, uGlowColor: { value: GLOW_COLOR },
+    gK: glowU.knob, gP: glowU.pattern, gI: glowU.inscription });
+  sh.vertexShader = 'varying vec2 vLoc;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLoc = position.xy;');
+  const band = ([a, b]) => `(smoothstep(${a.toFixed(3)} - .01, ${a.toFixed(3)} + .01, rr) * (1. - smoothstep(${b.toFixed(3)} - .01, ${b.toFixed(3)} + .01, rr)))`;
+  sh.fragmentShader = 'varying vec2 vLoc; uniform float uTime, gK, gP, gI; uniform sampler2D uH; uniform vec3 uGlowColor;\n' +
+    sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      {
+        float rr = length(vLoc), ang = atan(vLoc.y, vLoc.x);
+        float g = gK * ${band(RINGS.knob)} + gP * ${band(RINGS.pattern)} + gI * ${band(RINGS.inscription)};
+        if (g > .001) {
+          vec2 d = vec2(1.6 / 1024., 0.);
+          float hx = texture2D(uH, vMapUv + d.xy).r - texture2D(uH, vMapUv - d.xy).r;
+          float hy = texture2D(uH, vMapUv + d.yx).r - texture2D(uH, vMapUv - d.yx).r;
+          float edge = smoothstep(.10, .32, length(vec2(hx, hy)));
+          float run = .2 + .8 * pow(.5 + .5 * sin(ang * 6. - uTime * 2.6 + rr * 14.), 4.);
+          totalEmissiveRadiance += uGlowColor * g * edge * run * 3.;
+        }
+      }`);
+};
+const back = new THREE.Mesh(new THREE.PlaneGeometry(2, 2, 512, 512), backMat);
+back.position.z = TOP;
+mirror.add(back);
+
+// knob: modeled dome wearing the real photo. The photo was shot slightly off-axis, so the dome top appears
+// shifted in it; project the photo with that same slant so it lands back on the dome. Grooves sit where the cast's are.
+const KNOB_BASE = 0.215;                               // covers the photo's dome footprint
+const SLANT = [-0.096, 0.27];                          // photo offset per unit height (measured from the star centre)
+const GROOVES = [-5, 55, 115, 175, 235, 295].map(d => d * Math.PI / 180);  // evenly spaced, aligned to the cast's
+let knobGeo = new THREE.SphereGeometry(KNOB_BASE, 144, 40, 0, Math.PI * 2, 0, Math.PI / 2);
+knobGeo.deleteAttribute('uv'); knobGeo.deleteAttribute('normal');
+knobGeo = mergeVertices(knobGeo);
+knobGeo.rotateX(Math.PI / 2);
+knobGeo.scale(1, 1, KNOB_H / KNOB_BASE);
+{
+  const p = knobGeo.attributes.position, n = p.count;
+  const edge = new Float32Array(n), uv = new Float32Array(n * 2), v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(p, i);
+    const phi = Math.acos(THREE.MathUtils.clamp(v.z / KNOB_H, -1, 1));     // 0 at the top, pi/2 at the base
+    const th = Math.atan2(v.y, v.x);
+    let dmin = 9; for (const g of GROOVES) { const d = Math.atan2(Math.sin(th - g), Math.cos(th - g)); if (Math.abs(d) < Math.abs(dmin)) dmin = d; }
+    const groove = Math.exp(-Math.pow(dmin / 0.09, 2)) * Math.pow(Math.sin(phi), 0.7);
+    const sc = 1 - 0.07 * groove;
+    v.x *= sc; v.y *= sc; v.z *= 1 - 0.035 * groove;
+    p.setXYZ(i, v.x, v.y, v.z);
+    edge[i] = Math.max(Math.min(1, groove / 0.35), THREE.MathUtils.smoothstep(phi, 1.38, 1.53));
+    const rho = 0.45 * phi / (Math.PI / 2);                                  // arc length from the top
+    uv[i * 2] = 0.5 + rho * Math.cos(th) / 2; uv[i * 2 + 1] = 0.5 + rho * Math.sin(th) / 2;
+  }
+  knobGeo.setAttribute('aEdge', new THREE.BufferAttribute(edge, 1));
+  knobGeo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  knobGeo.computeVertexNormals();
+}
+const knobTex = tex('img/knob-texture.jpg', true);
+const knobMat = new THREE.MeshStandardMaterial({ map: knobTex, metalness: 0.7, roughness: 0.34 });
+knobMat.onBeforeCompile = sh => {
+  Object.assign(sh.uniforms, { uTime, gK: glowU.knob, uGlowColor: { value: GLOW_COLOR } });
+  sh.vertexShader = 'attribute float aEdge; varying float vEdge; varying vec2 vLoc;\n' +
+    sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvEdge = aEdge; vLoc = position.xy;');
+  sh.fragmentShader = 'varying float vEdge; varying vec2 vLoc; uniform float uTime, gK; uniform vec3 uGlowColor;\n' +
+    sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      float run = .2 + .8 * pow(.5 + .5 * sin(atan(vLoc.y, vLoc.x) * 6. - uTime * 2.6 + length(vLoc) * 40.), 4.);
+      totalEmissiveRadiance += uGlowColor * gK * smoothstep(.4, 1., vEdge) * run * 4.5;`);
+};
+const knob = new THREE.Mesh(knobGeo, knobMat);
+knob.position.z = TOP - 0.1 * MM;
+mirror.add(knob);
+
+// face: live camera seen through a real polished-bronze surface (scratches, pits and the dent come from our photo)
+const faceMat = new THREE.ShaderMaterial({
+  uniforms: { uVideo: { value: null }, uHasVideo: { value: 0 }, uVidX: { value: new THREE.Vector4(1, 1, 0, 0) },
+    uDetail: { value: faceDetail }, uTime, uGlow: glowU.face },
+  vertexShader: `varying vec2 vUv; varying vec3 vPos, vN, vTx, vTy;
+    void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.); vPos = mv.xyz;
+      vN = normalize(normalMatrix * normal);
+      vTx = normalize(normalMatrix * vec3(-1., 0., 0.)); vTy = normalize(normalMatrix * vec3(0., 1., 0.));
+      gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `
+    uniform sampler2D uVideo, uDetail; uniform float uHasVideo, uTime, uGlow; uniform vec4 uVidX; varying vec2 vUv; varying vec3 vPos, vN, vTx, vTy;
+    ${NOISE_GLSL}
+    void main(){
+      vec2 p = vUv * 2. - 1.; float r = length(p), ang = atan(p.y, p.x);
+      vec4 det = texture2D(uDetail, vUv);
+      float fine = det.r - .5, med = det.g - .5, low = det.b;
+      float dent = exp(-dot(p, p) / .05);
+      // the camera image lies flat on the mirror, so tilting the mirror tilts your face with it;
+      // its 'up' is re-aimed at screen-up every frame, so you are always right side up
+      vec3 N = normalize(vN), Tx = normalize(vTx), Ty = normalize(vTy);
+      vec3 up = vec3(0., 1., 0.) - N * N.y, rt = vec3(1., 0., 0.) - N * N.x;
+      vec2 dU = vec2(dot(up, Tx), dot(up, Ty)), dR = vec2(dot(rt, Tx), dot(rt, Ty));
+      dU = length(dU) > 1e-4 ? normalize(dU) : vec2(0., 1.);
+      dR = length(dR) > 1e-4 ? normalize(dR) : vec2(1., 0.);
+      vec2 xy = vec2(dot(p, dR), dot(p, dU)) * .9;
+      vec2 q = vec2(.5 - xy.x * .5, .5 + xy.y * .5);               // mirror-reversed
+      float facing = smoothstep(0., .35, N.z);                      // dims as it turns away from you
+      vec3 room = mix(vec3(.1, .09, .085), vec3(.5, .45, .4), smoothstep(-1.2, 1.4, xy.y + .4 * fbm(xy * 1.5 + uTime * .02)));
+      vec3 refl = room;
+      if (uHasVideo > .5) refl = texture2D(uVideo, clamp(q, 0., 1.) * uVidX.xy + uVidX.zw).rgb;
+      refl *= mix(.45, 1., facing);
+      // same metal as the back: a greyed, pale bronze rather than copper
+      vec3 bronze = vec3(1., .89, .79);
+      float lr = dot(refl, vec3(.299, .587, .114));
+      refl = mix(vec3(lr), refl, .7);
+      vec3 col = refl * bronze * .74 + vec3(.34, .29, .25) * .12;
+      col *= mix(.72, 1.18, low);                                  // patina from the photo
+      col *= 1. + fine * 1.7;                                      // scratches + pits from the photo
+      col *= .88 + .2 * noise(vec2(r * 320., ang * 1.5));          // circular polishing marks
+      col *= .92 + .14 * noise(vec2(ang * 46., r * 7.) + 11.);
+      col *= .86 + .26 * fbm(p * 9. + 4.);                         // cast mottling, like the back
+      float pit = step(.985, hash(floor(vUv * 700.))) * (.5 + .5 * hash(floor(vUv * 700.) + 1.));
+      col *= 1. - pit * .55;                                       // tiny casting pits
+      col = mix(col, vec3(dot(col, vec3(.33))) * vec3(.95, .85, .74) * .78, dent * .5);   // the dull dent
+      col += (hash(floor(gl_FragCoord.xy) + floor(uTime * 24.)) - .5) * .06;            // grain
+      col *= 1. - smoothstep(.75, 1., r) * .4;
+      float ring = smoothstep(.93, .95, r) * (1. - smoothstep(.958, .972, r));
+      float run = .2 + .8 * pow(.5 + .5 * sin(ang * 6. - uTime * 2.6), 4.);
+      col += vec3(1., .92, .8) * ring * run * uGlow * 1.6;
+      gl_FragColor = vec4(col, 1.);
+    }`,
+  toneMapped: false,
+});
+
+// solid scalloped body following the cast's real outline; its side carries the real sand-cast edge texture
+const sideMat = new THREE.MeshStandardMaterial({ map: edgeTex, bumpMap: edgeBump, bumpScale: 2, metalness: 0.6, roughness: 0.55 });
+let face, body;
+fetch('img/contour.json').then(r => r.json()).then(rs => {
+  const n = rs.length;
+  const pts = rs.map((r, i) => { const t = 2 * Math.PI * i / n; return new THREE.Vector2(r * Math.cos(t), r * Math.sin(t)); });
+
+  const BEV = 0.8 * MM;
+  const inset = pts.map(p => p.clone().multiplyScalar((p.length() - BEV) / p.length()));
+  const bodyGeo = new THREE.ExtrudeGeometry(new THREE.Shape(inset), { depth: THICK + RELIEF - 2 * BEV,
+    bevelEnabled: true, bevelThickness: BEV, bevelSize: BEV, bevelSegments: 4, curveSegments: 1 });
+  bodyGeo.translate(0, 0, -THICK / 2 + BEV);
+  // wrap the edge photo around the side: u = angle, v = height
+  const sg = bodyGeo.groups[1], pa = bodyGeo.attributes.position, ua = bodyGeo.attributes.uv, REP = 4;
+  for (let i = sg.start; i < sg.start + sg.count; i += 3) {
+    const us = [0, 1, 2].map(k => (Math.atan2(pa.getY(i + k), pa.getX(i + k)) / (2 * Math.PI) + 0.5) * REP);
+    const mx = Math.max(...us);
+    for (let k = 0; k < 3; k++) {
+      const u = mx - us[k] > REP / 2 ? us[k] + REP : us[k];
+      ua.setXY(i + k, u, (pa.getZ(i + k) + THICK / 2) / (THICK + RELIEF));
+    }
+  }
+  body = new THREE.Mesh(bodyGeo, [new THREE.MeshBasicMaterial({ visible: false }), sideMat]);
+  mirror.add(body);
+
+  // face: same outline, mirrored then turned to face -z so it lines up with the body
+  const faceGeo = new THREE.ShapeGeometry(new THREE.Shape(inset.map(p => new THREE.Vector2(-p.x, p.y))), 1);
+  const fp = faceGeo.attributes.position, fu = faceGeo.attributes.uv;
+  for (let i = 0; i < fp.count; i++) fu.setXY(i, (fp.getX(i) + 1) / 2, (fp.getY(i) + 1) / 2);
+  faceGeo.rotateY(Math.PI);
+  face = new THREE.Mesh(faceGeo, faceMat);
+  face.position.z = -THICK / 2 - 0.0004;
+  mirror.add(face);
+});
+
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false });
+    const video = document.createElement('video');
+    video.srcObject = stream; video.muted = true; video.playsInline = true;
+    await video.play();
+    const vt = new THREE.VideoTexture(video);       // display-space values, the shader works in display space
+    const s = video.videoHeight / video.videoWidth;  // crop the centre square
+    faceMat.uniforms.uVideo.value = vt;
+    faceMat.uniforms.uVidX.value.set(s, 1, (1 - s) / 2, 0);
+    faceMat.uniforms.uHasVideo.value = 1;
+  } catch (e) { /* no camera: a dim stand-in reflection */ }
+}
+startCamera();
+
+// ---------- features ----------
+// point = where to zoom (mirror units, photo coords, y up)
+const FEATURES = {
+  knob:        { point: [0, 0, TOP + KNOB_H * 0.6], view: 'back', fit: 0.5 },
+  pattern:     { point: [-0.30, 0.50, TOP], view: 'back', fit: 0.5 },
+  inscription: { point: [-0.10, 0.80, TOP], view: 'back', fit: 0.5 },
+  face:        { point: [0, 0, -THICK / 2], view: 'face', fit: 0.62 },
+};
+
+// ---------- interaction ----------
+const el = renderer.domElement;
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let dragging = false, down = null, last = null, focus = null, hover = null, openedAt = 0;
+let velX = 0, velY = 0;
+const IDLE_SPIN = 0.0025;
+
+function partAt(x, y) {
+  ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const objs = [knob, back]; if (face) objs.push(face);
+  const hit = raycaster.intersectObjects(objs, false)[0];
+  if (!hit) return null;
+  if (hit.object === face) return 'face';
+  if (hit.object === knob) return 'knob';
+  const l = mirror.worldToLocal(hit.point.clone());
+  const r = Math.hypot(l.x, l.y);
+  if (r > 0.99) return null;
+  return r < 0.19 ? 'knob' : r < 0.68 ? 'pattern' : 'inscription';
+}
+
+function rotateBy(dx, dy) {
+  const q = new THREE.Quaternion();
+  q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx); spin.quaternion.premultiply(q);
+  q.setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy); spin.quaternion.premultiply(q);
+}
+
+el.addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY }; last = { ...down };
+  dragging = true; velX = velY = 0; el.setPointerCapture(e.pointerId);
+});
+el.addEventListener('pointermove', e => {
+  if (!dragging) { hover = partAt(e.clientX, e.clientY); el.classList.toggle('hot', !!hover); return; }
+  const dx = e.clientX - last.x, dy = e.clientY - last.y;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) { el.classList.add('dragging'); hover = null; }
+  rotateBy(dx * 0.008, dy * 0.008);
+  velX = dx * 0.008; velY = dy * 0.008;
+  last = { x: e.clientX, y: e.clientY };
+});
+el.addEventListener('pointerup', e => {
+  dragging = false; el.classList.remove('dragging');
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) < 5) {
+    velX = velY = 0;
+    const part = partAt(e.clientX, e.clientY);
+    if (part) openPart(part); else if (focus) closePart();
+  }
+});
+el.addEventListener('pointerleave', () => { hover = null; });
+
+// ---------- focus mode ----------
+const panel = document.getElementById('panel');
+const closeBtn = document.getElementById('close');
+closeBtn.onclick = () => closePart();
+addEventListener('keydown', e => { if (e.key === 'Escape') closePart(); });
+
+// leaving the blurb: click the background (including the empty part of the panel), pinch, or two-finger swipe
+panel.addEventListener('click', e => { if (!e.target.closest('h2, h3, p, figure, a')) closePart(); });
+let wheelAcc = 0;
+addEventListener('wheel', e => {
+  if (e.ctrlKey) { e.preventDefault(); if (focus) closePart(); return; }          // trackpad pinch
+  if (!focus || performance.now() - openedAt < 700) return;                        // ignore leftover momentum
+  const overPanel = panel.contains(e.target);
+  if (overPanel && !(panel.scrollTop <= 0 && e.deltaY < 0)) { wheelAcc = 0; return; }  // let the blurb scroll
+  wheelAcc += Math.abs(e.deltaY) + Math.abs(e.deltaX);
+  if (wheelAcc > 80) closePart();
+}, { passive: false });
+addEventListener('gesturestart', e => { e.preventDefault(); if (focus) closePart(); });  // Safari pinch
+addEventListener('touchstart', e => { if (focus && e.touches.length >= 2) closePart(); }, { passive: true });
+
+const target = { pos: new THREE.Vector3(), dist: HOME_DIST, quat: null };
+const tanHalf = () => Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+const fitDist = r => Math.max(r / (tanHalf() * camera.aspect / 2), r / tanHalf());   // fits radius r in the left half
+
+function placeFocus(part) {
+  const f = FEATURES[part];
+  target.dist = fitDist(f.fit);
+  const e = f.view === 'face' ? new THREE.Euler(0.1, Math.PI - 0.22, 0) : new THREE.Euler(-0.2, 0.26, 0);
+  target.quat = new THREE.Quaternion().setFromEuler(e);
+  const p = new THREE.Vector3(...f.point).applyQuaternion(target.quat);
+  const leftX = -tanHalf() * target.dist * camera.aspect / 2;
+  target.pos.set(leftX, 0, 0).sub(p);
+}
+
+function openPart(part) {
+  focus = part; hover = null; openedAt = performance.now(); wheelAcc = 0;
+  const s = SECTIONS[part];
+  panel.innerHTML = `<h2>${s.title}</h2>` +
+    s.blocks.map(([h, t]) => `<h3>${h}</h3><p>${t}</p>`).join('') +
+    s.photos.map(([f, c]) => `<figure><img src="img/${f}.jpg" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('') +
+    `<h3>Sources</h3><p class="src">` + s.sources.map(k => `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]}</a>`).join('<br>') + `</p>`;
+  panel.scrollTop = 0;
+  panel.classList.add('open'); closeBtn.classList.add('open');
+  placeFocus(part);
+  velX = velY = 0;
+}
+
+function closePart() {
+  if (!focus) return;
+  focus = null; wheelAcc = 0;
+  panel.classList.remove('open'); closeBtn.classList.remove('open');
+  target.dist = HOME_DIST; target.pos.set(0, 0, 0); target.quat = null;
+}
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  const ease = 1 - Math.pow(0.002, dt);
+
+  if (!dragging) {
+    if (target.quat) spin.quaternion.slerp(target.quat, ease);
+    else {
+      rotateBy(velX, velY); velX *= 0.94; velY *= 0.94;
+      if (Math.abs(velX) + Math.abs(velY) < 0.001) rotateBy(IDLE_SPIN, 0);
+    }
+  }
+  spin.position.lerp(target.pos, ease);
+  camera.position.z += (target.dist - camera.position.z) * ease;
+  mirror.position.y = Math.sin(t * 0.8) * 0.012;
+  if (focus === 'pattern' || focus === 'inscription') mirror.rotation.z += dt * 0.06;   // turns in place, counter-clockwise
+
+
+  const k = 1 - Math.pow(0.001, dt);
+  for (const name in glowU) glowU[name].value += ((hover === name ? 1 : 0) - glowU[name].value) * k;
+
+  uTime.value = t;
+  bgMat.uniforms.uTime.value = t;
+  renderer.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  bgMat.uniforms.uRes.value.set(innerWidth, innerHeight);
+  if (focus) placeFocus(focus);
+});
+</script>
+</body>
+</html>
