@@ -29,15 +29,27 @@
   #close.open { opacity: 1; pointer-events: auto; }
   #panel::-webkit-scrollbar { width: 0; }
   #panel .src { font-size: .8rem; line-height: 1.7; }
-  #intro { position: fixed; inset: 0; z-index: 5; background: rgba(0,0,0,.88); pointer-events: none;
+  #intro { position: fixed; inset: 0; z-index: 5; background: rgba(0,0,0,.88); cursor: pointer;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
     font-family: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif; font-weight: 300; color: #d8cfc1;
     text-align: center; transition: opacity 5s ease; }
   #intro.gone { opacity: 0; }
-  #intro > * { opacity: 0; animation: introIn 3s ease forwards; }
+  #intro > * { opacity: 0; }
+  #intro.show > * { animation: introIn 3s ease forwards; }
   #intro .course { font-size: .7rem; letter-spacing: .38em; text-transform: uppercase; color: #a49a8b; }
   #intro .title { font-size: 1.3rem; letter-spacing: .08em; font-style: italic; animation-delay: .7s; }
   #intro .names { font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: #a49a8b; animation-delay: 1.4s; }
+  #intro.show .enter { animation-delay: 3.2s; margin-top: 2.2rem; }
+  .glowdot { display: block; width: 7px; height: 7px; border-radius: 50%; background: #ffeccf;
+    box-shadow: 0 0 6px 2px rgba(255,236,207,.75), 0 0 18px 5px rgba(255,220,170,.3); animation: pulse 2.4s ease-in-out infinite; }
+  #gate { position: fixed; inset: 0; z-index: 6; background: #000; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.3rem;
+    font-family: Didot, "Bodoni 72", "Iowan Old Style", Georgia, serif; text-align: center; transition: opacity 1.8s ease; }
+  #gate.gone { opacity: 0; pointer-events: none; }
+  #gate > * { opacity: 0; animation: introIn 2.4s ease forwards; }
+  #gate .msg { font-size: .95rem; letter-spacing: .14em; color: #f4e8d4;
+    text-shadow: 0 0 8px rgba(255,232,195,.6), 0 0 24px rgba(255,212,150,.3); }
+  #gate .sub { font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; color: #7d7466; animation-delay: 1.4s; }
   @keyframes introIn { to { opacity: 1; } }
   #hint { position: fixed; top: 3.4vh; right: 2.6vw; z-index: 4; display: flex; align-items: center; gap: .7em;
     font-size: .74rem; letter-spacing: .05em; color: #bdb3a4; pointer-events: none; opacity: 0;
@@ -60,6 +72,11 @@
   <div class="course">ARCHLGY 151 &middot; Ten Things: An Archaeology of Design</div>
   <div class="title">An Ancient Bronze Mirror, Recast</div>
   <div class="names">Emma Zhao &amp; Vivek Patel</div>
+  <div class="enter" aria-label="Enter"><span class="glowdot"></span></div>
+</div>
+<div id="gate">
+  <div class="msg">Camera use recommended for the full experience</div>
+  <div class="sub">Click to continue</div>
 </div>
 <div id="hint"><span class="dot"></span><span>Drag to turn the mirror &middot; Click the knob, pattern, inscription or face to read about it</span></div>
 <div id="panel"></div>
@@ -362,7 +379,7 @@ const bgMat = new THREE.ShaderMaterial({
       float clump = mix(mix(h13(vec3(ci, fr)), h13(vec3(ci + vec2(1, 0), fr)), cfr.x),
                         mix(h13(vec3(ci + vec2(0, 1), fr)), h13(vec3(ci + vec2(1, 1), fr)), cfr.x), cfr.y) - .5;
       float edge = smoothstep(.45, 1.15, length(vUv * 2. - 1.));
-      col += (g * .09 + clump * .07) * (.15 + .85 * edge);
+      col += (g * .105 + clump * .08) * (.15 + .85 * edge);
       float dust = step(.9988, h13(vec3(floor(fc * .5), 7.))) * .04 * edge;   // a few static specks
       gl_FragColor = vec4(max(col + dust, 0.), 1.);
     }`,
@@ -572,7 +589,6 @@ async function startCamera() {
     faceMat.uniforms.uHasVideo.value = 1;
   } catch (e) { /* no camera: a dim stand-in reflection */ }
 }
-startCamera();
 
 // ---------- features ----------
 // point = where to zoom (mirror units, photo coords, y up)
@@ -591,15 +607,23 @@ let dragging = false, down = null, last = null, focus = null, hover = null, open
 let velX = 0, velY = 0;
 const IDLE_SPIN = 0.0025;
 const intro = document.getElementById('intro'), hint = document.getElementById('hint');
-let spinFrom = 9.5;                                   // seconds: when the idle spin starts easing in
+let spinFrom = Infinity;                              // seconds: when the idle spin starts easing in (set on enter)
 let introDone = false;
 function endIntro(fast) {
   if (introDone) return; introDone = true;
-  if (fast) { intro.style.transitionDuration = '1.2s'; spinFrom = Math.min(spinFrom, clock.elapsedTime + 0.8); }
+  spinFrom = clock.elapsedTime + 2.5;
   intro.classList.add('gone');
-  setTimeout(() => intro.remove(), fast ? 1300 : 5100);
+  setTimeout(() => intro.remove(), 5100);
 }
-setTimeout(() => endIntro(false), 7000);
+// first screen (camera note) -> click -> title screen -> click -> fade into the mirror
+const gate = document.getElementById('gate');
+gate.addEventListener('click', () => {
+  if (gate.classList.contains('gone')) return;
+  gate.classList.add('gone'); intro.classList.add('show');
+  startCamera();
+  setTimeout(() => gate.remove(), 1900);
+});
+intro.addEventListener('click', () => { if (intro.classList.contains('show')) endIntro(); });
 
 function partAt(x, y) {
   ndc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
@@ -622,7 +646,6 @@ function rotateBy(dx, dy) {
 }
 
 el.addEventListener('pointerdown', e => {
-  endIntro(true);
   down = { x: e.clientX, y: e.clientY }; last = { ...down };
   dragging = true; velX = velY = 0; el.setPointerCapture(e.pointerId);
 });
